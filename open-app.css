@@ -1,0 +1,17 @@
+/* Lo que ve quien abre una invitación sin la app, y la página de error. Mismo formato que index.css. */
+@font-face { font-family: Outfit; font-weight: 800; font-display: swap; src: url(assets/fonts/outfit-800.woff) format('woff'); }
+@font-face { font-family: 'DM Sans'; font-weight: 400; font-display: swap; src: url(assets/fonts/dm-sans-400.woff) format('woff'); }
+@font-face { font-family: 'DM Sans'; font-weight: 700; font-display: swap; src: url(assets/fonts/dm-sans-700.woff) format('woff'); }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #ff033e; color: #1a1216; font: 400 17px/1.5 'DM Sans', system-ui, sans-serif; }
+main { box-sizing: border-box; width: min(440px, calc(100% - 32px)); margin: 32px 0; padding: 28px 24px 16px; border-radius: 28px; background: #fff; text-align: center; }
+[hidden] { display: none !important; }
+.logo { height: 40px; width: auto; }
+.scene { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; margin-top: 20px; object-fit: cover; border-radius: 20px; }
+h1 { margin: 24px 0 8px; font: 800 30px/1.1 Outfit, system-ui, sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+p { margin: 0 0 18px; color: #4b3a42; }
+.code { display: block; margin: 8px 0 12px; padding: 16px 8px; border-radius: 20px; background: #f6f2f4; font: 800 30px/1.2 Outfit, system-ui, sans-serif; letter-spacing: 4px; user-select: all; }
+.btn { box-sizing: border-box; display: block; width: 100%; min-height: 52px; margin: 0 0 12px; padding: 14px 20px; border: 2px solid #e50338; border-radius: 999px; background: #e50338; color: #fff; font: 700 17px/1.2 'DM Sans', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.btn--light { border-color: #e4d8dd; background: #fff; color: #1a1216; }
+.btn:focus-visible, a:focus-visible { outline: 3px solid #1a1216; outline-offset: 2px; }
+hr { margin: 24px 0; border: 0; border-top: 1px solid #e4d8dd; }
+a { color: #b8002b; }

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada | Planit</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png">
+  <link rel="stylesheet" href="/open-app.css">
+  <script>
+    // Enlaces con el código en la ruta (/invite/CODIGO), como los de las primeras versiones de la app.
+    var m = location.pathname.match(/^\/(invite|share)\/([A-Za-z0-9]+)\/?$/);
+    if (m) location.replace('/' + m[1] + '/?code=' + m[2] + location.search.replace(/^\?/, '&'));
+  </script>
+</head>
+<body>
+  <main>
+    <a href="/"><img class="logo" src="/assets/logo-red.png" alt="Planit"></a>
+    <img class="scene" src="/assets/scenes/plans.webp" alt="" width="640" height="640">
+    <h1>No encontramos esta página</h1>
+    <p>Puede que el enlace esté mal escrito o que ya no exista.</p>
+    <a class="btn" href="/">Ir al inicio</a>
+  </main>
+</body>
+</html>

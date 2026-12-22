@@ -41,22 +41,25 @@ export const miaDemoEn = {
 
 export const pagesEn = {
   soporte: {
-    title: 'Planit Support — Help & contact | getplanit.app',
+    title: 'Planit Support — Help, contact & FAQ | getplanit.app',
     description:
-      'Planit support: FAQs about the app and the waitlist. Contact hello@getplanit.app · Buildit Labs.',
+      'Planit support center: app FAQs, delete account, contact and help. hello@getplanit.app · Buildit Labs.',
     h1: 'Planit Support',
-    lede: 'Questions about the waitlist or what the app does? Clear answers and how to reach us.',
+    lede: 'Need help with Planit? Answers about the app, how to reach us, and links to privacy and account deletion.',
     eyebrow: 'Help',
     bodyHtml: `
 ${featureTruthEn}
 <h2>Contact</h2>
-<p>Email us at <a href="mailto:hello@getplanit.app">hello@getplanit.app</a>. We aim to reply within a reasonable time (internal target: 48 business hours).</p>
-<h2>Product status</h2>
-<p>Planit is in development. This site is the waitlist for launch on <strong>iOS and Android</strong>. There is no App Store / Google Play link yet.</p>
+<p>Email us at <a href="mailto:hello@getplanit.app">hello@getplanit.app</a>. We aim to reply within a reasonable time (internal target: 48 business hours). Include your device, app version and a clear description of the issue.</p>
+<h2>Get Planit</h2>
+<p>Planit is an app for <strong>iOS and Android</strong>: organize plans with friends (dates, places, expenses, chat and MIA). If you don\'t have access yet, join the waitlist below or search «Planit» on the App Store / Google Play when available in your region.</p>
+<h2>Delete account</h2>
+<p>You can delete your account and data <strong>from the app</strong> (Profile → Delete account). Step-by-step guide: <a href="../eliminar-cuenta/">Delete your Planit account</a>.</p>
 <h2>Privacy and terms</h2>
 <ul>
 <li><a href="../privacidad/">Privacy policy</a></li>
 <li><a href="../terminos/">Terms and conditions</a></li>
+<li><a href="../eliminar-cuenta/">Delete account</a></li>
 <li><a href="../aviso-legal/">Legal notice</a></li>
 <li><a href="../cookies/">Cookie policy</a></li>
 </ul>
@@ -69,23 +72,88 @@ ${featureTruthEn}
 `,
     faq: [
       {
-        q: 'How do I join the waitlist?',
-        a: 'On getplanit.app, in the «Notify me» section: leave your email and accept terms and privacy.',
-      },
-      {
-        q: 'When does the app launch?',
-        a: 'When it\'s ready on App Store and Google Play. We\'ll email you if you\'re on the list.',
-      },
-      {
-        q: 'How do I delete my waitlist data?',
-        a: 'Email hello@getplanit.app asking to unsubscribe or remove your email.',
+        q: 'How do I delete my Planit account?',
+        a: 'In the app: Profile → Delete account. Confirm and re-authenticate if needed. Full guide at getplanit.app/eliminar-cuenta.',
       },
       {
         q: 'Is the app free?',
         a: 'Yes at launch. Any future paid plan won\'t block joining a plan, voting, or viewing debts.',
       },
+      {
+        q: 'How do I contact support?',
+        a: 'Email hello@getplanit.app. Include your device, app version and a description of the problem.',
+      },
+      {
+        q: 'How do I join the waitlist?',
+        a: 'On getplanit.app, in the «Notify me» section: leave your email and accept terms and privacy.',
+      },
+      {
+        q: 'How do I delete my waitlist data?',
+        a: 'Email hello@getplanit.app asking to unsubscribe or remove your email.',
+      },
     ],
-    related: commonRelatedEn,
+    related: [
+      { href: 'eliminar-cuenta/', title: 'Delete account', desc: 'Step-by-step data removal' },
+      { href: 'privacidad/', title: 'Privacy', desc: 'Data policy' },
+      ...commonRelatedEn.slice(0, 2),
+    ],
+  },
+
+  'eliminar-cuenta': {
+    title: 'Delete Planit account — Data removal | getplanit.app',
+    description:
+      'How to delete your Planit account and data: in-app steps, what gets removed, timelines and contact if you cannot access the app. Buildit Labs.',
+    h1: 'Delete your Planit account',
+    lede: 'You can delete your account and associated data from the app. Here we describe the process, what is removed and what to do if you cannot sign in.',
+    eyebrow: 'Privacy',
+    bodyHtml: `
+<h2>Delete account from the app</h2>
+<p>If you have the app installed and can sign in:</p>
+<ol>
+<li>Open Planit and sign in.</li>
+<li>Go to <strong>Profile</strong> (user icon).</li>
+<li>Tap <strong>Delete account</strong>.</li>
+<li>Confirm in the dialog. With email/password you may need to re-enter your password; with Apple or Google the system will ask you to verify your identity.</li>
+</ol>
+<p>Deletion is <strong>immediate</strong> and cannot be undone.</p>
+<h2>What data is deleted</h2>
+<ul>
+<li>Your authentication account (Firebase Auth).</li>
+<li>Your user profile in the database.</li>
+<li>Plans where <strong>you are the only participant</strong>.</li>
+<li>In shared plans: your messages and votes. The plan stays for everyone else; if you created it, it passes to another participant. In expenses, your name is replaced with “Deleted account”.</li>
+<li>Local data stored on the device (session, preferences).</li>
+</ul>
+<h2>If you cannot access the app</h2>
+<p>Email <a href="mailto:hello@getplanit.app">hello@getplanit.app</a> from the address linked to your account with subject «Delete Planit account». We handle requests within <strong>30 days</strong> (GDPR). We may ask you to verify your identity.</p>
+<h2>Data we may retain</h2>
+<p>We may keep anonymized or locked records for the legally required period (e.g. proof of consent). See the <a href="../privacidad/">Privacy policy</a> for details.</p>
+<h2>More help</h2>
+<p><a href="../soporte/">Support center</a> · <a href="mailto:hello@getplanit.app">hello@getplanit.app</a></p>
+`,
+    faq: [
+      {
+        q: 'Can I recover my account afterwards?',
+        a: 'No. Deletion is permanent. To use Planit again you would need to create a new account.',
+      },
+      {
+        q: 'What happens to plans I created?',
+        a: 'If you are the only participant, they are deleted completely. If others are in the plan, it stays and passes to another participant.',
+      },
+      {
+        q: 'What if I only joined others\' plans?',
+        a: 'You are removed as a participant and your messages in those plans are deleted. The plan remains for the rest of the group.',
+      },
+      {
+        q: 'How long does deletion take?',
+        a: 'From the app it is immediate once you confirm. Email requests are handled within 30 days.',
+      },
+    ],
+    related: [
+      { href: 'soporte/', title: 'Support', desc: 'Contact and FAQ' },
+      { href: 'privacidad/', title: 'Privacy', desc: 'Data policy' },
+      { href: 'terminos/', title: 'Terms', desc: 'Terms of use' },
+    ],
   },
 
   'organizar-despedida': {

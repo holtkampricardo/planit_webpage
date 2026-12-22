@@ -41,22 +41,25 @@ export const miaDemoDe = {
 
 export const pagesDe = {
   soporte: {
-    title: 'Planit Support — Hilfe & Kontakt | getplanit.app',
+    title: 'Planit Support — Hilfe, Kontakt & FAQ | getplanit.app',
     description:
-      'Planit Support: FAQ zur App und zur Warteliste. Kontakt hello@getplanit.app · Buildit Labs.',
+      'Planit Support-Center: App-FAQ, Konto löschen, Kontakt und Hilfe. hello@getplanit.app · Buildit Labs.',
     h1: 'Planit Support',
-    lede: 'Fragen zur Warteliste oder zu den Funktionen der App? Klare Antworten und wie du uns erreichst.',
+    lede: 'Brauchst du Hilfe mit Planit? Antworten zur App, Kontakt und Links zu Datenschutz und Kontolöschung.',
     eyebrow: 'Hilfe',
     bodyHtml: `
 ${featureTruthDe}
 <h2>Kontakt</h2>
-<p>Schreib uns an <a href="mailto:hello@getplanit.app">hello@getplanit.app</a>. Wir bemühen uns, innerhalb einer angemessenen Zeit zu antworten (internes Ziel: 48 Werkstunden).</p>
-<h2>Produktstatus</h2>
-<p>Planit befindet sich in der Entwicklung. Diese Seite ist die Warteliste für den Start auf <strong>iOS und Android</strong>. Es gibt noch keinen App Store / Google Play Link.</p>
+<p>Schreib uns an <a href="mailto:hello@getplanit.app">hello@getplanit.app</a>. Wir bemühen uns, innerhalb einer angemessenen Zeit zu antworten (internes Ziel: 48 Werkstunden). Nenne Gerät, App-Version und eine klare Problembeschreibung.</p>
+<h2>Planit herunterladen</h2>
+<p>Planit ist eine App für <strong>iOS und Android</strong>: Pläne mit Freunden organisieren (Termine, Orte, Ausgaben, Chat und MIA). Wenn du noch keinen Zugang hast, trage dich unten in die Warteliste ein oder suche «Planit» im App Store / Google Play, sobald verfügbar.</p>
+<h2>Konto löschen</h2>
+<p>Du kannst dein Konto und deine Daten <strong>in der App</strong> löschen (Profil → Konto löschen). Schritt-für-Schritt-Anleitung: <a href="../eliminar-cuenta/">Planit-Konto löschen</a>.</p>
 <h2>Datenschutz und Bedingungen</h2>
 <ul>
 <li><a href="../privacidad/">Datenschutzrichtlinie</a></li>
 <li><a href="../terminos/">Allgemeine Geschäftsbedingungen</a></li>
+<li><a href="../eliminar-cuenta/">Konto löschen</a></li>
 <li><a href="../aviso-legal/">Impressum</a></li>
 <li><a href="../cookies/">Cookie-Richtlinie</a></li>
 </ul>
@@ -69,23 +72,88 @@ ${featureTruthDe}
 `,
     faq: [
       {
-        q: 'Wie trete ich der Warteliste bei?',
-        a: 'Auf getplanit.app, im Bereich „Benachrichtige mich“: Hinterlasse deine E-Mail und akzeptiere die Bedingungen und den Datenschutz.',
-      },
-      {
-        q: 'Wann startet die App?',
-        a: 'Sobald sie im App Store und bei Google Play bereit ist. Wir schicken dir eine E-Mail, wenn du auf der Liste stehst.',
-      },
-      {
-        q: 'Wie lösche ich meine Wartelisten-Daten?',
-        a: 'Schreibe eine E-Mail an hello@getplanit.app und bitte um Abmeldung oder Löschung deiner E-Mail-Adresse.',
+        q: 'Wie lösche ich mein Planit-Konto?',
+        a: 'In der App: Profil → Konto löschen. Bestätigen und ggf. erneut authentifizieren. Vollständige Anleitung unter getplanit.app/eliminar-cuenta.',
       },
       {
         q: 'Ist die App kostenlos?',
         a: 'Ja, beim Start. Ein möglicher zukünftiger Bezahlplan wird die Teilnahme an einem Plan, das Abstimmen oder das Einsehen von Schulden nicht blockieren.',
       },
+      {
+        q: 'Wie kontaktiere ich den Support?',
+        a: 'E-Mail an hello@getplanit.app. Nenne Gerät, App-Version und Problembeschreibung.',
+      },
+      {
+        q: 'Wie trete ich der Warteliste bei?',
+        a: 'Auf getplanit.app, Bereich „Benachrichtige mich“: E-Mail hinterlassen und Bedingungen/Datenschutz akzeptieren.',
+      },
+      {
+        q: 'Wie lösche ich meine Wartelisten-Daten?',
+        a: 'E-Mail an hello@getplanit.app mit Bitte um Abmeldung oder Löschung deiner E-Mail-Adresse.',
+      },
     ],
-    related: commonRelatedDe,
+    related: [
+      { href: 'eliminar-cuenta/', title: 'Konto löschen', desc: 'Daten Schritt für Schritt entfernen' },
+      { href: 'privacidad/', title: 'Datenschutz', desc: 'Datenrichtlinie' },
+      ...commonRelatedDe.slice(0, 2),
+    ],
+  },
+
+  'eliminar-cuenta': {
+    title: 'Planit-Konto löschen — Datenentfernung | getplanit.app',
+    description:
+      'So löschst du dein Planit-Konto und deine Daten: Schritte in der App, was entfernt wird, Fristen und Kontakt wenn du keinen Zugang hast. Buildit Labs.',
+    h1: 'Dein Planit-Konto löschen',
+    lede: 'Du kannst dein Konto und zugehörige Daten in der App löschen. Hier beschreiben wir den Ablauf, was entfernt wird und was zu tun ist, wenn du dich nicht anmelden kannst.',
+    eyebrow: 'Datenschutz',
+    bodyHtml: `
+<h2>Konto in der App löschen</h2>
+<p>Wenn du die App installiert hast und dich anmelden kannst:</p>
+<ol>
+<li>Planit öffnen und anmelden.</li>
+<li>Zu <strong>Profil</strong> gehen (Benutzer-Symbol).</li>
+<li><strong>Konto löschen</strong> tippen.</li>
+<li>Im Dialog bestätigen. Bei E-Mail/Passwort ggf. Passwort erneut eingeben; bei Apple oder Google zur Identitätsbestätigung auffordern.</li>
+</ol>
+<p>Die Löschung ist <strong>sofort</strong> und kann nicht rückgängig gemacht werden.</p>
+<h2>Welche Daten gelöscht werden</h2>
+<ul>
+<li>Dein Authentifizierungskonto (Firebase Auth).</li>
+<li>Dein Benutzerprofil in der Datenbank.</li>
+<li>Pläne, in denen <strong>nur du</strong> bist.</li>
+<li>In geteilten Plänen: deine Nachrichten und Stimmen. Der Plan bleibt für die anderen bestehen; hast du ihn erstellt, geht er an eine andere Person über. Bei Ausgaben wird dein Name durch „Gelöschtes Konto“ ersetzt.</li>
+<li>Lokale Daten auf dem Gerät (Sitzung, Einstellungen).</li>
+</ul>
+<h2>Wenn du keinen Zugang zur App hast</h2>
+<p>Schreib an <a href="mailto:hello@getplanit.app">hello@getplanit.app</a> von der mit dem Konto verknüpften E-Mail, Betreff «Planit-Konto löschen». Wir bearbeiten Anfragen innerhalb von <strong>30 Tagen</strong> (DSGVO). Wir können eine Identitätsprüfung verlangen.</p>
+<h2>Daten, die wir aufbewahren können</h2>
+<p>Wir können anonymisierte oder gesperrte Aufzeichnungen für die gesetzlich vorgeschriebene Dauer aufbewahren. Details in der <a href="../privacidad/">Datenschutzrichtlinie</a>.</p>
+<h2>Weitere Hilfe</h2>
+<p><a href="../soporte/">Support-Center</a> · <a href="mailto:hello@getplanit.app">hello@getplanit.app</a></p>
+`,
+    faq: [
+      {
+        q: 'Kann ich mein Konto danach wiederherstellen?',
+        a: 'Nein. Die Löschung ist endgültig. Für erneute Nutzung müsstest du ein neues Konto erstellen.',
+      },
+      {
+        q: 'Was passiert mit Plänen, die ich erstellt habe?',
+        a: 'Bist du allein im Plan, wird er vollständig gelöscht. Sind andere dabei, bleibt er bestehen und geht an eine andere Person über.',
+      },
+      {
+        q: 'Was, wenn ich nur an Plänen anderer teilgenommen habe?',
+        a: 'Du wirst als Teilnehmer entfernt und deine Nachrichten in diesen Plänen gelöscht. Der Plan bleibt für die übrige Gruppe.',
+      },
+      {
+        q: 'Wie lange dauert die Löschung?',
+        a: 'In der App sofort nach Bestätigung. E-Mail-Anfragen innerhalb von 30 Tagen.',
+      },
+    ],
+    related: [
+      { href: 'soporte/', title: 'Support', desc: 'Kontakt und FAQ' },
+      { href: 'privacidad/', title: 'Datenschutz', desc: 'Datenrichtlinie' },
+      { href: 'terminos/', title: 'AGB', desc: 'Nutzungsbedingungen' },
+    ],
   },
 
   'organizar-despedida': {

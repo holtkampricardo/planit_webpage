@@ -41,22 +41,25 @@ export const miaDemoPt = {
 
 export const pagesPt = {
   soporte: {
-    title: 'Suporte Planit — Ajuda e contacto | getplanit.app',
+    title: 'Suporte Planit — Ajuda, contacto e FAQ | getplanit.app',
     description:
-      'Suporte Planit: perguntas frequentes sobre a app e a lista de espera. Contacto hello@getplanit.app · Buildit Labs.',
+      'Centro de suporte Planit: FAQ da app, eliminar conta, contacto e ajuda. hello@getplanit.app · Buildit Labs.',
     h1: 'Suporte Planit',
-    lede: 'Dúvidas sobre a lista de espera ou o que a app faz? Respostas claras e como nos contactar.',
+    lede: 'Precisas de ajuda com o Planit? Respostas sobre a app, contacto e links para privacidade e eliminação de conta.',
     eyebrow: 'Ajuda',
     bodyHtml: `
 ${featureTruthPt}
 <h2>Contacto</h2>
-<p>Escreve-nos para <a href="mailto:hello@getplanit.app">hello@getplanit.app</a>. Procuramos responder num prazo razoável (objetivo interno: 48 horas úteis).</p>
-<h2>Estado do produto</h2>
-<p>O Planit está em desenvolvimento. Este site é a lista de espera para o lançamento em <strong>iOS e Android</strong>. Ainda não há link para a App Store / Google Play.</p>
+<p>Escreve-nos para <a href="mailto:hello@getplanit.app">hello@getplanit.app</a>. Procuramos responder num prazo razoável (objetivo interno: 48 horas úteis). Inclui dispositivo, versão da app e descrição clara do problema.</p>
+<h2>Obter Planit</h2>
+<p>O Planit é uma app para <strong>iOS e Android</strong>: organiza planos com amigos (datas, locais, despesas, chat e MIA). Se ainda não tens acesso, junta-te à lista de espera abaixo ou procura «Planit» na App Store / Google Play quando disponível na tua região.</p>
+<h2>Eliminar conta</h2>
+<p>Podes apagar a tua conta e dados <strong>na app</strong> (Perfil → Eliminar conta). Guia passo a passo: <a href="../eliminar-cuenta/">Eliminar conta Planit</a>.</p>
 <h2>Privacidade e termos</h2>
 <ul>
 <li><a href="../privacidad/">Política de privacidade</a></li>
 <li><a href="../terminos/">Termos e condições</a></li>
+<li><a href="../eliminar-cuenta/">Eliminar conta</a></li>
 <li><a href="../aviso-legal/">Aviso legal</a></li>
 <li><a href="../cookies/">Política de cookies</a></li>
 </ul>
@@ -69,23 +72,88 @@ ${featureTruthPt}
 `,
     faq: [
       {
-        q: 'Como entro na lista de espera?',
-        a: 'Em getplanit.app, na secção «Avisem-me»: deixa o teu email e aceita os termos e a privacidade.',
-      },
-      {
-        q: 'Quando é que a app é lançada?',
-        a: 'Quando estiver pronta na App Store e Google Play. Vamos enviar-te um email se estiveres na lista.',
-      },
-      {
-        q: 'Como apago os meus dados da lista de espera?',
-        a: 'Envia um email para hello@getplanit.app a pedir para cancelar a subscrição ou remover o teu email.',
+        q: 'Como elimino a minha conta Planit?',
+        a: 'Na app: Perfil → Eliminar conta. Confirma e reautentica se necessário. Guia completa em getplanit.app/eliminar-cuenta.',
       },
       {
         q: 'A app é gratuita?',
         a: 'Sim no lançamento. Qualquer futuro plano pago não vai bloquear a entrada num plano, o voto ou a consulta de dívidas.',
       },
+      {
+        q: 'Como contacto o suporte?',
+        a: 'Email hello@getplanit.app. Inclui dispositivo, versão da app e descrição do problema.',
+      },
+      {
+        q: 'Como entro na lista de espera?',
+        a: 'Em getplanit.app, secção «Avisem-me»: deixa o teu email e aceita termos e privacidade.',
+      },
+      {
+        q: 'Como apago os meus dados da lista de espera?',
+        a: 'Envia email para hello@getplanit.app a pedir cancelamento ou remoção do teu email.',
+      },
     ],
-    related: commonRelatedPt,
+    related: [
+      { href: 'eliminar-cuenta/', title: 'Eliminar conta', desc: 'Remoção de dados passo a passo' },
+      { href: 'privacidad/', title: 'Privacidade', desc: 'Política de dados' },
+      ...commonRelatedPt.slice(0, 2),
+    ],
+  },
+
+  'eliminar-cuenta': {
+    title: 'Eliminar conta Planit — Remoção de dados | getplanit.app',
+    description:
+      'Como eliminar a tua conta Planit e dados: passos na app, o que é removido, prazos e contacto se não puderes aceder. Buildit Labs.',
+    h1: 'Eliminar a tua conta Planit',
+    lede: 'Podes apagar a tua conta e dados associados na app. Aqui descrevemos o processo, o que é eliminado e o que fazer se não puderes entrar.',
+    eyebrow: 'Privacidade',
+    bodyHtml: `
+<h2>Eliminar conta na app</h2>
+<p>Se tens a app instalada e podes iniciar sessão:</p>
+<ol>
+<li>Abre Planit e inicia sessão.</li>
+<li>Vai a <strong>Perfil</strong> (ícone de utilizador).</li>
+<li>Carrega em <strong>Eliminar conta</strong>.</li>
+<li>Confirma no diálogo. Com email/palavra-passe pode ser necessário reintroduzi-la; com Apple ou Google o sistema pedirá verificação de identidade.</li>
+</ol>
+<p>A eliminação é <strong>imediata</strong> e irreversível.</p>
+<h2>Que dados são eliminados</h2>
+<ul>
+<li>A tua conta de autenticação (Firebase Auth).</li>
+<li>O teu perfil na base de dados.</li>
+<li>Os planos em que <strong>só estás tu</strong>.</li>
+<li>Nos planos partilhados: as tuas mensagens e os teus votos. O plano continua para os outros; se o criaste, passa para outra pessoa. Nas despesas, o teu nome é substituído por «Conta eliminada».</li>
+<li>Dados locais no dispositivo (sessão, preferências).</li>
+</ul>
+<h2>Se não puderes aceder à app</h2>
+<p>Escreve para <a href="mailto:hello@getplanit.app">hello@getplanit.app</a> do email associado à conta, assunto «Eliminar conta Planit». Atendemos pedidos num prazo máximo de <strong>30 dias</strong> (RGPD). Podemos pedir verificação de identidade.</p>
+<h2>Dados que podemos conservar</h2>
+<p>Podemos conservar registos anonimizados ou bloqueados pelo tempo legalmente exigido. Detalhe na <a href="../privacidad/">Política de privacidade</a>.</p>
+<h2>Mais ajuda</h2>
+<p><a href="../soporte/">Centro de suporte</a> · <a href="mailto:hello@getplanit.app">hello@getplanit.app</a></p>
+`,
+    faq: [
+      {
+        q: 'Posso recuperar a conta depois?',
+        a: 'Não. A eliminação é definitiva. Para voltar a usar Planit terás de criar uma conta nova.',
+      },
+      {
+        q: 'O que acontece aos planos que criei?',
+        a: 'Se só estás tu, são eliminados por completo. Se há mais pessoas, o plano continua e passa para outro participante.',
+      },
+      {
+        q: 'E se só participava em planos de outros?',
+        a: 'És removido como participante e as tuas mensagens nesses planos são apagadas. O plano continua para o resto do grupo.',
+      },
+      {
+        q: 'Quanto tempo demora a eliminação?',
+        a: 'Na app é imediata após confirmar. Pedidos por email em até 30 dias.',
+      },
+    ],
+    related: [
+      { href: 'soporte/', title: 'Suporte', desc: 'Contacto e FAQ' },
+      { href: 'privacidad/', title: 'Privacidade', desc: 'Política de dados' },
+      { href: 'terminos/', title: 'Termos', desc: 'Condições de uso' },
+    ],
   },
 
   'organizar-despedida': {

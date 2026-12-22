@@ -41,22 +41,25 @@ export const miaDemoFr = {
 
 export const pagesFr = {
   soporte: {
-    title: 'Assistance Planit — Aide et contact | getplanit.app',
+    title: 'Assistance Planit — Aide, contact et FAQ | getplanit.app',
     description:
-      "Assistance Planit : FAQ sur l'app et la liste d'attente. Contact hello@getplanit.app · Buildit Labs.",
+      "Centre d'assistance Planit : FAQ app, supprimer le compte, contact et aide. hello@getplanit.app · Buildit Labs.",
     h1: 'Assistance Planit',
-    lede: "Des questions sur la liste d'attente ou sur ce que fait l'app ? Des réponses claires et comment nous joindre.",
+    lede: "Besoin d'aide avec Planit ? Réponses sur l'app, comment nous joindre, et liens vers confidentialité et suppression de compte.",
     eyebrow: 'Aide',
     bodyHtml: `
 ${featureTruthFr}
 <h2>Contact</h2>
-<p>Écrivez-nous à <a href="mailto:hello@getplanit.app">hello@getplanit.app</a>. Nous visons à répondre dans un délai raisonnable (objectif interne : 48 heures ouvrées).</p>
-<h2>Statut du produit</h2>
-<p>Planit est en développement. Ce site est la liste d'attente pour le lancement sur <strong>iOS et Android</strong>. Il n'y a pas encore de lien App Store / Google Play.</p>
+<p>Écrivez-nous à <a href="mailto:hello@getplanit.app">hello@getplanit.app</a>. Nous visons à répondre dans un délai raisonnable (objectif interne : 48 heures ouvrées). Indiquez appareil, version de l'app et description du problème.</p>
+<h2>Télécharger Planit</h2>
+<p>Planit est une app pour <strong>iOS et Android</strong> : organisez des plans entre amis (dates, lieux, dépenses, chat et MIA). Si vous n'avez pas encore accès, inscrivez-vous à la liste d'attente ci-dessous ou cherchez « Planit » sur l'App Store / Google Play quand disponible dans votre région.</p>
+<h2>Supprimer le compte</h2>
+<p>Vous pouvez supprimer votre compte et vos données <strong>depuis l'app</strong> (Profil → Supprimer le compte). Guide pas à pas : <a href="../eliminar-cuenta/">Supprimer votre compte Planit</a>.</p>
 <h2>Confidentialité et conditions</h2>
 <ul>
 <li><a href="../privacidad/">Politique de confidentialité</a></li>
 <li><a href="../terminos/">Conditions générales</a></li>
+<li><a href="../eliminar-cuenta/">Supprimer le compte</a></li>
 <li><a href="../aviso-legal/">Mentions légales</a></li>
 <li><a href="../cookies/">Politique de cookies</a></li>
 </ul>
@@ -69,23 +72,88 @@ ${featureTruthFr}
 `,
     faq: [
       {
-        q: "Comment rejoindre la liste d'attente ?",
-        a: 'Sur getplanit.app, dans la section « Me prévenir » : laissez votre email et acceptez les conditions et la confidentialité.',
-      },
-      {
-        q: "Quand l'app sera-t-elle lancée ?",
-        a: "Quand elle sera prête sur l'App Store et Google Play. Nous vous enverrons un email si vous êtes sur la liste.",
-      },
-      {
-        q: "Comment supprimer mes données de la liste d'attente ?",
-        a: 'Envoyez un email à hello@getplanit.app en demandant à vous désinscrire ou à supprimer votre email.',
+        q: 'Comment supprimer mon compte Planit ?',
+        a: "Dans l'app : Profil → Supprimer le compte. Confirmez et réauthentifiez-vous si nécessaire. Guide complet sur getplanit.app/eliminar-cuenta.",
       },
       {
         q: "L'app est-elle gratuite ?",
         a: "Oui au lancement. Un futur plan payant éventuel ne bloquera pas la participation à un plan, le vote ou la consultation des dettes.",
       },
+      {
+        q: "Comment contacter l'assistance ?",
+        a: "Email hello@getplanit.app. Indiquez appareil, version de l'app et description du problème.",
+      },
+      {
+        q: "Comment rejoindre la liste d'attente ?",
+        a: 'Sur getplanit.app, section « Me prévenir » : laissez votre email et acceptez conditions et confidentialité.',
+      },
+      {
+        q: "Comment supprimer mes données de la liste d'attente ?",
+        a: 'Envoyez un email à hello@getplanit.app pour vous désinscrire ou supprimer votre email.',
+      },
     ],
-    related: commonRelatedFr,
+    related: [
+      { href: 'eliminar-cuenta/', title: 'Supprimer le compte', desc: 'Suppression des données pas à pas' },
+      { href: 'privacidad/', title: 'Confidentialité', desc: 'Politique de données' },
+      ...commonRelatedFr.slice(0, 2),
+    ],
+  },
+
+  'eliminar-cuenta': {
+    title: 'Supprimer compte Planit — Effacement des données | getplanit.app',
+    description:
+      "Comment supprimer votre compte Planit et vos données : étapes dans l'app, ce qui est effacé, délais et contact si vous ne pouvez pas accéder à l'app. Buildit Labs.",
+    h1: 'Supprimer votre compte Planit',
+    lede: "Vous pouvez supprimer votre compte et les données associées depuis l'app. Nous décrivons ici le processus, ce qui est effacé et que faire si vous ne pouvez pas vous connecter.",
+    eyebrow: 'Confidentialité',
+    bodyHtml: `
+<h2>Supprimer le compte depuis l'app</h2>
+<p>Si vous avez l'app installée et pouvez vous connecter :</p>
+<ol>
+<li>Ouvrez Planit et connectez-vous.</li>
+<li>Allez dans <strong>Profil</strong> (icône utilisateur).</li>
+<li>Appuyez sur <strong>Supprimer le compte</strong>.</li>
+<li>Confirmez. Avec email/mot de passe, vous devrez peut-être ressaisir le mot de passe ; avec Apple ou Google, le système demandera de vérifier votre identité.</li>
+</ol>
+<p>La suppression est <strong>immédiate</strong> et irréversible.</p>
+<h2>Quelles données sont supprimées</h2>
+<ul>
+<li>Votre compte d'authentification (Firebase Auth).</li>
+<li>Votre profil utilisateur en base de données.</li>
+<li>Les plans dont <strong>vous êtes le seul participant</strong>.</li>
+<li>Dans les plans partagés : vos messages et vos votes. Le plan reste pour les autres ; si vous l'avez créé, il passe à un autre participant. Dans les dépenses, votre nom est remplacé par « Compte supprimé ».</li>
+<li>Données locales sur l'appareil (session, préférences).</li>
+</ul>
+<h2>Si vous ne pouvez pas accéder à l'app</h2>
+<p>Écrivez à <a href="mailto:hello@getplanit.app">hello@getplanit.app</a> depuis l'email lié à votre compte, objet « Supprimer compte Planit ». Nous traitons les demandes sous <strong>30 jours</strong> (RGPD). Nous pouvons demander une vérification d'identité.</p>
+<h2>Données que nous pouvons conserver</h2>
+<p>Nous pouvons conserver des enregistrements anonymisés ou bloqués le temps légalement requis. Voir la <a href="../privacidad/">Politique de confidentialité</a>.</p>
+<h2>Plus d'aide</h2>
+<p><a href="../soporte/">Centre d'assistance</a> · <a href="mailto:hello@getplanit.app">hello@getplanit.app</a></p>
+`,
+    faq: [
+      {
+        q: 'Puis-je récupérer mon compte ensuite ?',
+        a: 'Non. La suppression est définitive. Pour réutiliser Planit, il faudra créer un nouveau compte.',
+      },
+      {
+        q: 'Que deviennent les plans que j\'ai créés ?',
+        a: 'Si vous êtes seul dans le plan, il est supprimé entièrement. Sinon, il continue d\'exister et passe à un autre participant.',
+      },
+      {
+        q: 'Et si je ne participais qu\'à des plans d\'autres personnes ?',
+        a: 'Vous êtes retiré comme participant et vos messages dans ces plans sont supprimés. Le plan reste pour le reste du groupe.',
+      },
+      {
+        q: 'Combien de temps prend la suppression ?',
+        a: "Depuis l'app, c'est immédiat une fois confirmé. Les demandes par email sont traitées sous 30 jours.",
+      },
+    ],
+    related: [
+      { href: 'soporte/', title: 'Assistance', desc: 'Contact et FAQ' },
+      { href: 'privacidad/', title: 'Confidentialité', desc: 'Politique de données' },
+      { href: 'terminos/', title: 'Conditions', desc: "Conditions d'utilisation" },
+    ],
   },
 
   'organizar-despedida': {

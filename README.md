@@ -18,11 +18,18 @@ Static landing + SEO pages for [Planit](https://www.getplanit.app/), by Buildit 
 | `index.css` / `site.js` / `legal.js` | Landing styles, i18n, legal modals |
 | `content.css` / `content.js` | Shared styles/scripts for SEO pages |
 | `scripts/build-seo-pages.mjs` | Regenerates money/blog/tool pages |
+| `scripts/build-legal-pages.mjs` | Regenerates the legal pages from `legal.js` |
+| `assets/fonts/` | Outfit + DM Sans, self-hosted (no Google Fonts) |
+| `assets/scenes/`, `assets/screens/` | Felt-monkey scenes and real app screenshots |
 | `organizar-*/`, `dividir-gastos/`, … | Money pages |
 | `blog/` | Guides |
 | `herramientas/` | Free web tools |
 | `privacidad/`, `terminos/` | Legal (static ES) |
 | `sitemap.xml` | Search sitemap |
+| `invite/`, `share/`, `open-app.*` | What people see when they open an app link without the app (set store URLs in `open-app.js` at launch) |
+| `404.html` | Not found; redirects old `/invite/CODE` links |
+| `.well-known/apple-app-site-association` | iOS Universal Links (replace `TEAMID` before go-live) |
+| `.well-known/assetlinks.json` | Android App Links (replace SHA256 fingerprint from EAS) |
 
 ## Local preview
 
@@ -38,10 +45,10 @@ Open http://localhost:8080
 node scripts/build-seo-pages.mjs
 ```
 
-Then re-embed legal if needed (Spanish static from `legal.js`):
+Legal pages (from `legal.js`):
 
 ```bash
-node -e "/* see scripts; or re-run the legal embed snippet in README history */"
+node scripts/build-legal-pages.mjs
 ```
 
 Prefer editing copy in `scripts/build-seo-pages.mjs` and regenerating.

@@ -14,7 +14,7 @@ import { pagesIt, blogIndexIt, toolsIt, miaDemoIt } from './seo-it.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
-const TODAY = '2026-08-06';
+const TODAY = '2026-09-14';
 const BASE = 'https://www.getplanit.app';
 
 function depthPrefix(slug) {
@@ -169,9 +169,6 @@ function shell({
   <meta name="twitter:image" content="${BASE}/assets/og-image.jpg">
   <meta name="theme-color" content="#ff033e">
   <link rel="icon" type="image/png" sizes="48x48" href="${prefix}assets/icon-48.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Manrope:wght@400;700&family=Syne:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${prefix}index.css">
   <link rel="stylesheet" href="${prefix}content.css">
   <script type="application/ld+json">
@@ -180,10 +177,10 @@ function shell({
   <script type="application/json" id="page-i18n">${JSON.stringify(pageI18n).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="content-body">
-<header class="site-header is-scrolled">
+<header class="site-header">
   <div class="header-shell">
     <a href="${prefix}" class="site-logo-link" data-i18n-aria="logo-aria" aria-label="Planit — inicio">
-      <img src="${prefix}assets/logo-white.png" alt="Planit" class="site-logo site-logo--on-brand" width="200" height="80">
+      <img src="${prefix}assets/logo-red.png" alt="Planit" class="site-logo" width="407" height="160">
     </a>
     <nav class="header-nav" data-i18n-aria="nav-aria" aria-label="Principal">
       <a href="${prefix}#features" data-i18n="nav-features">Funciones</a>
@@ -228,6 +225,7 @@ function shell({
         <a href="#cta" class="btn-primary" data-i18n="btn-notify-long">Avísame cuando esté disponible</a>
         <a href="${prefix}" class="btn-ghost" data-i18n="btn-see-app">Ver la app</a>
       </div>
+      ${sceneHtml(slug, prefix)}
     </header>
 
     <article class="prose">
@@ -261,7 +259,7 @@ function shell({
     </nav>
     <div class="footer-bottom">
       <div class="footer-brand">
-        <img src="${prefix}assets/logo.png" alt="Planit" class="footer-logo" loading="lazy" width="713" height="281">
+        <img src="${prefix}assets/logo-red.png" alt="Planit" class="footer-logo" loading="lazy" width="407" height="160">
         <span>&copy; <span id="year"></span> Planit · Buildit Labs</span>
       </div>
     </div>
@@ -274,6 +272,35 @@ ${toolScript}
 </body>
 </html>
 `;
+}
+
+/** Escena que abre cada guía. Fondo crema en las que no son sobre rojo de marca. */
+const SCENES = {
+  soporte: ['hola', 'red'],
+  'organizar-despedida': ['boda', 'red'],
+  'organizar-quedada': ['cena', 'cream'],
+  'organizar-finde': ['camping', 'cream'],
+  'que-es-planit': ['plans', 'red'],
+  'organizar-planes-con-amigos': ['cine', 'red'],
+  'organizar-viaje-con-amigos': ['viaje', 'red'],
+  'dividir-gastos': ['gastos', 'red'],
+  'encuestas-fechas': ['plans', 'red'],
+  'planit-vs-whatsapp': ['invite', 'red'],
+  'alternativa-a-doodle': ['plans', 'red'],
+  'alternativa-a-tricount': ['gastos', 'red'],
+  'mia-asistente-ia': ['mia', 'red'],
+  blog: ['done', 'red'],
+  'blog/como-organizar-viaje-con-amigos': ['playa', 'red'],
+  'blog/como-repartir-gastos-viaje': ['gastos', 'red'],
+  'blog/como-cuadrar-fechas-con-amigos': ['plans', 'red'],
+  'blog/dejar-de-organizar-por-whatsapp': ['partido', 'cream'],
+};
+
+function sceneHtml(slug, prefix) {
+  const scene = SCENES[slug];
+  if (!scene) return '';
+  const style = scene[1] === 'cream' ? ' style="--scene:#f9efe2"' : '';
+  return `<img class="content-scene" src="${prefix}assets/scenes/${scene[0]}.webp" alt="" width="640" height="640" decoding="async"${style}>`;
 }
 
 function escapeHtml(s) {
@@ -318,22 +345,25 @@ const featureTruth = `
 const pages = [
   {
     slug: 'soporte',
-    title: 'Soporte Planit — Ayuda y contacto | getplanit.app',
+    title: 'Soporte Planit — Ayuda, contacto y FAQ | getplanit.app',
     description:
-      'Soporte de Planit: preguntas frecuentes sobre la app y la lista de espera. Contacto hello@getplanit.app · Buildit Labs.',
+      'Centro de soporte de Planit: preguntas frecuentes sobre la app, eliminar cuenta, contacto y ayuda. hello@getplanit.app · Buildit Labs.',
     h1: 'Soporte Planit',
-    lede: '¿Dudas sobre la lista de espera o sobre qué hace la app? Aquí tienes respuestas claras y cómo contactarnos.',
+    lede: '¿Necesitas ayuda con Planit? Respuestas sobre la app, cómo contactarnos y enlaces a privacidad y eliminación de cuenta.',
     eyebrow: 'Ayuda',
     bodyHtml: `
 ${featureTruth}
 <h2>Contacto</h2>
-<p>Escríbenos a <a href="mailto:hello@getplanit.app">hello@getplanit.app</a>. Intentamos responder en un plazo razonable (objetivo interno: 48 h laborables).</p>
-<h2>Estado del producto</h2>
-<p>Planit está en desarrollo. La web es la lista de espera para el lanzamiento en <strong>iOS y Android</strong>. Aún no hay enlace de App Store / Google Play.</p>
+<p>Escríbenos a <a href="mailto:hello@getplanit.app">hello@getplanit.app</a>. Intentamos responder en un plazo razonable (objetivo interno: 48 h laborables). Incluye dispositivo, versión de la app y una descripción clara del problema.</p>
+<h2>Descargar Planit</h2>
+<p>Planit es una app para <strong>iOS y Android</strong>: organiza planes con amigos (fechas, lugares, gastos, chat y MIA). Si aún no tienes acceso, apúntate a la lista de espera abajo o busca «Planit» en App Store / Google Play cuando esté disponible en tu región.</p>
+<h2>Eliminar cuenta</h2>
+<p>Puedes borrar tu cuenta y datos <strong>desde la app</strong> (Perfil → Eliminar cuenta). Guía paso a paso y qué se elimina: <a href="../eliminar-cuenta/">Eliminar cuenta en Planit</a>.</p>
 <h2>Privacidad y términos</h2>
 <ul>
 <li><a href="../privacidad/">Política de privacidad</a></li>
 <li><a href="../terminos/">Términos y condiciones</a></li>
+<li><a href="../eliminar-cuenta/">Eliminar cuenta</a></li>
 <li><a href="../aviso-legal/">Aviso legal</a></li>
 <li><a href="../cookies/">Política de cookies</a></li>
 </ul>
@@ -346,23 +376,89 @@ ${featureTruth}
 `,
     faq: [
       {
-        q: '¿Cómo me apunto a la lista de espera?',
-        a: 'En getplanit.app, sección «Avísame»: deja tu email y acepta términos y privacidad.',
-      },
-      {
-        q: '¿Cuándo sale la app?',
-        a: 'Cuando esté lista en App Store y Google Play. Te avisamos por email si estás en la lista.',
-      },
-      {
-        q: '¿Cómo borro mis datos de la lista?',
-        a: 'Escríbenos a hello@getplanit.app pidiendo la baja o la eliminación de tu email.',
+        q: '¿Cómo elimino mi cuenta de Planit?',
+        a: 'En la app: Perfil → Eliminar cuenta. Confirmas y, si hace falta, reautenticas. Guía completa en getplanit.app/eliminar-cuenta.',
       },
       {
         q: '¿La app es gratis?',
         a: 'Sí en el lanzamiento. Cualquier plan de pago futuro no bloqueará unirse a un plan, votar ni ver deudas.',
       },
+      {
+        q: '¿Cómo contacto con soporte?',
+        a: 'Email hello@getplanit.app. Incluye tu dispositivo, versión de la app y una descripción del problema.',
+      },
+      {
+        q: '¿Cómo me apunto a la lista de espera?',
+        a: 'En getplanit.app, sección «Avísame»: deja tu email y acepta términos y privacidad.',
+      },
+      {
+        q: '¿Cómo borro mis datos de la lista de espera?',
+        a: 'Escríbenos a hello@getplanit.app pidiendo la baja o la eliminación de tu email.',
+      },
     ],
-    related: commonRelated,
+    related: [
+      { href: 'eliminar-cuenta/', title: 'Eliminar cuenta', desc: 'Borrado de datos paso a paso' },
+      { href: 'privacidad/', title: 'Privacidad', desc: 'Política de datos' },
+      ...commonRelated.slice(0, 2),
+    ],
+  },
+  {
+    slug: 'eliminar-cuenta',
+    title: 'Eliminar cuenta Planit — Borrado de datos | getplanit.app',
+    description:
+      'Cómo eliminar tu cuenta Planit y borrar tus datos: pasos en la app, qué se elimina, plazos y contacto si no puedes acceder. Buildit Labs.',
+    h1: 'Eliminar tu cuenta Planit',
+    lede: 'Puedes borrar tu cuenta y los datos asociados desde la app. Aquí describimos el proceso, qué se elimina y qué hacer si no puedes entrar.',
+    eyebrow: 'Privacidad',
+    showWaitlist: false,
+    bodyHtml: `
+<h2>Eliminar cuenta desde la app</h2>
+<p>Si tienes la app instalada y puedes iniciar sesión:</p>
+<ol>
+<li>Abre Planit e inicia sesión.</li>
+<li>Ve a <strong>Perfil</strong> (icono de usuario).</li>
+<li>Pulsa <strong>Eliminar cuenta</strong>.</li>
+<li>Confirma en el diálogo. Si usas email y contraseña, puede pedirte reintroducir la contraseña por seguridad; con Apple o Google, el sistema te pedirá confirmar la identidad.</li>
+</ol>
+<p>El borrado es <strong>inmediato</strong> y no se puede deshacer.</p>
+<h2>Qué datos se eliminan</h2>
+<ul>
+<li>Tu cuenta de autenticación (Firebase Auth).</li>
+<li>Tu perfil de usuario en la base de datos.</li>
+<li>Los planes en los que <strong>solo estás tú</strong>.</li>
+<li>En los planes que compartes: tus mensajes y tus votos. El plan sigue para el resto; si lo creaste tú, pasa a otra persona. En los gastos, tu nombre se sustituye por «Cuenta eliminada».</li>
+<li>Datos locales guardados en el dispositivo (sesión, preferencias).</li>
+</ul>
+<h2>Si no puedes acceder a la app</h2>
+<p>Escríbenos a <a href="mailto:hello@getplanit.app">hello@getplanit.app</a> desde el email asociado a tu cuenta, con asunto «Eliminar cuenta Planit». Atendemos solicitudes en un plazo máximo de <strong>30 días</strong> (RGPD). Podemos pedir verificar tu identidad.</p>
+<h2>Datos que podemos conservar</h2>
+<p>Podemos conservar registros anonimizados o bloqueados el tiempo legalmente exigido (p. ej. prueba de consentimientos). Detalle en la <a href="../privacidad/">Política de privacidad</a>.</p>
+<h2>Más ayuda</h2>
+<p><a href="../soporte/">Centro de soporte</a> · <a href="mailto:hello@getplanit.app">hello@getplanit.app</a></p>
+`,
+    faq: [
+      {
+        q: '¿Puedo recuperar la cuenta después?',
+        a: 'No. La eliminación es definitiva. Si quieres volver a usar Planit, tendrás que crear una cuenta nueva.',
+      },
+      {
+        q: '¿Qué pasa con los planes que yo creé?',
+        a: 'Si solo estás tú, se eliminan por completo. Si hay más gente, siguen existiendo y pasan a otro participante.',
+      },
+      {
+        q: '¿Qué pasa si solo participaba en planes de otros?',
+        a: 'Se te quita como participante y se borran tus mensajes en esos planes. El plan sigue existiendo para el resto del grupo.',
+      },
+      {
+        q: '¿Cuánto tarda el borrado?',
+        a: 'Desde la app es inmediato una vez confirmas. Las solicitudes por email se atienden en un plazo máximo de 30 días.',
+      },
+    ],
+    related: [
+      { href: 'soporte/', title: 'Soporte', desc: 'Contacto y FAQ' },
+      { href: 'privacidad/', title: 'Privacidad', desc: 'Política de datos' },
+      { href: 'terminos/', title: 'Términos', desc: 'Condiciones de uso' },
+    ],
   },
   {
     slug: 'organizar-despedida',
@@ -1287,6 +1383,7 @@ ${featureTruth}
     '',
     'que-es-planit/',
     'soporte/',
+    'eliminar-cuenta/',
     'organizar-planes-con-amigos/',
     'organizar-viaje-con-amigos/',
     'organizar-despedida/',

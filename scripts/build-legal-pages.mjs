@@ -68,16 +68,15 @@ function pageHtml(slug, navLabel, block, docKey) {
   <meta property="og:image" content="${BASE}/assets/og-image.jpg">
   <meta name="theme-color" content="#ff033e">
   <link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Syne:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../index.css">
   <link rel="stylesheet" href="../content.css">
   <script type="application/json" id="legal-page-i18n">${JSON.stringify(pack).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="content-body">
-<header class="site-header is-scrolled">
+<header class="site-header">
   <div class="header-shell">
     <a href="../" class="site-logo-link" data-i18n-aria="logo-aria" aria-label="Planit — inicio">
-      <img src="../assets/logo-white.png" alt="Planit" class="site-logo site-logo--on-brand" width="200" height="80">
+      <img src="../assets/logo-red.png" alt="Planit" class="site-logo" width="407" height="160">
     </a>
     <nav class="header-nav" data-i18n-aria="footer-aria" aria-label="Legal">
       <a href="../" data-i18n="crumb-home">Inicio</a>
@@ -123,7 +122,7 @@ function pageHtml(slug, navLabel, block, docKey) {
   <div class="container">
     <div class="footer-bottom">
       <div class="footer-brand">
-        <img src="../assets/logo.png" alt="Planit" class="footer-logo" width="713" height="281" loading="lazy">
+        <img src="../assets/logo-red.png" alt="Planit" class="footer-logo" width="407" height="160" loading="lazy">
         <span>&copy; <span id="year"></span> Planit · Buildit Labs · <a href="mailto:hello@getplanit.app">hello@getplanit.app</a></span>
       </div>
     </div>

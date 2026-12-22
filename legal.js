@@ -1,4 +1,33 @@
-/* Legal texts — Planit waitlist + app (EN/ES). Version: 2026-07-23 */
+/* Legal texts — Planit waitlist + app (EN/ES/FR/DE/PT/IT).
+ * Keep LEGAL_META in sync with planit_v2/constants/legalContent.ts */
+const LEGAL_META = {
+  documentVersion: '2026-07-23',
+  developerName: 'Buildit Labs',
+  appName: 'Planit',
+  contactEmail: 'hello@getplanit.app',
+  privacyEmail: 'hello@getplanit.app',
+  webBase: 'https://www.getplanit.app',
+  accountDeletionUrl: 'https://www.getplanit.app/eliminar-cuenta/',
+  controller: {
+    address: {
+      en: 'Spain (registered office pending formal incorporation)',
+      es: 'España (domicilio fiscal pendiente de constitución formal)',
+      fr: 'Espagne (siège social en attente de constitution formelle)',
+      de: 'Spanien (Geschäftssitz ausstehend bis zur formalen Gründung)',
+      pt: 'Espanha (sede fiscal pendente de constituição formal)',
+      it: 'Spagna (domicilio fiscale in attesa di costituzione formale)',
+    },
+    taxId: {
+      en: 'Pending assignment',
+      es: 'Pendiente de asignación',
+      fr: 'En attente d\'attribution',
+      de: 'Noch nicht vergeben',
+      pt: 'Pendente de atribuição',
+      it: 'In attesa di assegnazione',
+    },
+  },
+};
+
 const LEGAL_TEXTS = {
   en: {
     terms: {
@@ -60,7 +89,10 @@ These Terms are governed by the laws of <strong>Spain</strong>, without prejudic
     privacy: {
       title: "Privacy Policy",
       content: `
-<p><strong>Data controller:</strong> Buildit Labs · <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
+<p><strong>Data controller:</strong> Buildit Labs (app brand: Planit)<br>
+<strong>Registered office:</strong> Spain (registered office pending formal incorporation)<br>
+<strong>Tax ID (CIF/NIF):</strong> Pending assignment<br>
+<strong>Privacy contact:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a> · <strong>General contact:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
 <strong>Version:</strong> July 2026 (2026-07-23) · <strong>Website:</strong> <a href="https://www.getplanit.app/">getplanit.app</a></p>
 <br>
 <p>This Privacy Policy describes how we process personal data when you visit our site and join the waitlist, in accordance with Regulation (EU) 2016/679 (GDPR) and applicable Spanish data protection law (LOPDGDD).</p>
@@ -104,7 +136,7 @@ The waitlist is not directed at anyone under 16. We do not knowingly collect dat
 We do not use profiling or automated decisions with legal or similarly significant effects.</p>
 <br>
 <p><strong>11. Mobile app data (Planit)</strong><br>
-When you use the Planit app we may process: account data (name, email, optional avatar, sign-in provider); plan content (dates, places, participants, polls, activities, expenses); plan chat messages; AI assistant (MIA) prompts/responses with your consent; push tokens if enabled; and terms acceptance version. Processors may include Google Firebase, Google Gemini, OpenStreetMap/Nominatim (and Google Maps if configured), Expo/EAS, and Apple/Google for sign-in. You can export or delete your account from Profile in the app. Details match the in-app Privacy Policy.</p>
+When you use the Planit app we may process: account data (name, email, user id, sign-in provider); plan content (titles, descriptions, dates, places, participants, polls, activities, expenses); per-plan chat messages; AI assistant (MIA) prompts/responses (to provide the service); push tokens if enabled; and terms acceptance version. Optional device permissions: camera (invite QR), photos (expense receipts), microphone and speech recognition (dictate to MIA), calendar (export activities). We also process reports you send or receive (with an excerpt of the reported message) and the list of people you block. Processors may include Google Firebase, Google Gemini, Sentry (crash reports), OpenStreetMap/Nominatim (and Google Maps if configured), Expo/EAS (also push notifications, delivered by Apple and Google), and Apple/Google for sign-in. You can export or delete your account from Profile in the app. Account deletion guide: <a href="https://www.getplanit.app/eliminar-cuenta/">getplanit.app/eliminar-cuenta</a>. Details match the in-app Privacy Policy (version 2026-07-23).</p>
 <br>
 <p><strong>12. Changes</strong><br>
 We may update this policy. The current version is always available on this website and in the app.</p>
@@ -116,6 +148,8 @@ We may update this policy. The current version is always available on this websi
 <p>In compliance with Spanish Law 34/2002 (LSSI-CE) on information society services:</p>
 <br>
 <p><strong>Website owner:</strong> Buildit Labs<br>
+<strong>Registered office:</strong> Spain (registered office pending formal incorporation)<br>
+<strong>Tax ID (CIF/NIF):</strong> Pending assignment<br>
 <strong>Website:</strong> <a href="https://www.getplanit.app/">https://www.getplanit.app</a><br>
 <strong>Contact email:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
 <strong>Activity:</strong> Promotion of the Planit social planning app (in development) and management of a waitlist.</p>
@@ -149,9 +183,7 @@ Processing of personal data is described in our <span class="modal-link" data-ty
 These are required for basic operation and do not require consent under ePrivacy rules.</p>
 <br>
 <p><strong>2. Third-party services</strong><br>
-When you use the waitlist form, data is sent to <strong>Formspree</strong>. When pages load, resources may be requested from:<br>
-- <strong>Google Fonts</strong> (fonts.googleapis.com / fonts.gstatic.com)<br>
-These providers may process technical data (IP, device info). See their respective privacy policies.</p>
+When you use the waitlist form, data is sent to <strong>Formspree</strong>. Formspree may process technical data (IP, device info). See its privacy policy.</p>
 <br>
 <p><strong>3. Your choice</strong><br>
 You can accept or reject non-essential processing via the cookie banner. Rejecting does not block access to the site, but some preferences may not be saved. You can delete localStorage via your browser settings.</p>
@@ -221,7 +253,10 @@ Estos Términos se rigen por la ley de <strong>España</strong>, sin perjuicio d
     privacy: {
       title: "Política de Privacidad",
       content: `
-<p><strong>Responsable:</strong> Buildit Labs · <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
+<p><strong>Responsable:</strong> Buildit Labs (marca de la app: Planit)<br>
+<strong>Domicilio:</strong> España (domicilio fiscal pendiente de constitución formal)<br>
+<strong>CIF/NIF:</strong> Pendiente de asignación<br>
+<strong>Contacto privacidad:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a> · <strong>Contacto general:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
 <strong>Versión:</strong> julio 2026 (2026-07-23) · <strong>Web:</strong> <a href="https://www.getplanit.app/">getplanit.app</a></p>
 <br>
 <p>Esta Política de Privacidad describe cómo tratamos datos personales cuando visitas nuestro sitio y te apuntas a la lista de espera, conforme al Reglamento (UE) 2016/679 (RGPD) y la LOPDGDD.</p>
@@ -265,7 +300,7 @@ La lista no está dirigida a menores de 16 años. No recopilamos datos de menore
 No realizamos perfilado ni decisiones automatizadas con efectos jurídicos significativos.</p>
 <br>
 <p><strong>11. Datos de la app móvil (Planit)</strong><br>
-Al usar la app podemos tratar: cuenta (nombre, email, avatar opcional, proveedor de acceso); contenido de planes (fechas, lugares, participantes, encuestas, actividades, gastos); mensajes de chat del plan; prompts/respuestas del asistente IA (MIA) con tu consentimiento; tokens push si los activas; y versión de aceptación de términos. Encargados posibles: Google Firebase, Google Gemini, OpenStreetMap/Nominatim (y Google Maps si se configura), Expo/EAS y Apple/Google para inicio de sesión. Puedes exportar o eliminar tu cuenta desde Perfil. El detalle coincide con la Política de Privacidad de la app.</p>
+Al usar la app podemos tratar: cuenta (nombre, email, identificador de usuario, proveedor de inicio de sesión); contenido de planes (títulos, descripciones, fechas, lugares, participantes, encuestas, actividades, gastos); mensajes de chat del plan; prompts/respuestas del asistente IA (MIA) para prestar el servicio; tokens push si los activas; y versión de aceptación de términos. Permisos opcionales del dispositivo: cámara (QR de invitación), fotos (tickets de gastos), micrófono y reconocimiento de voz (dictado a MIA), calendario (exportar actividades). También tratamos las denuncias que envías o recibes (con un extracto del mensaje denunciado) y la lista de personas que bloqueas. Encargados posibles: Google Firebase, Google Gemini, Sentry (informes de errores), OpenStreetMap/Nominatim (y Google Maps si se configura), Expo/EAS (también envío de avisos, que entregan Apple y Google) y Apple/Google para inicio de sesión. Puedes exportar o eliminar tu cuenta desde Perfil. Guía de eliminación: <a href="https://www.getplanit.app/eliminar-cuenta/">getplanit.app/eliminar-cuenta</a>. El detalle coincide con la Política de Privacidad de la app (versión 2026-07-23).</p>
 <br>
 <p><strong>12. Cambios</strong><br>
 Podemos actualizar esta política. La versión vigente estará siempre en esta web y en la app.</p>
@@ -277,6 +312,8 @@ Podemos actualizar esta política. La versión vigente estará siempre en esta w
 <p>En cumplimiento de la Ley 34/2002 (LSSI-CE) de servicios de la sociedad de la información:</p>
 <br>
 <p><strong>Titular de la web:</strong> Buildit Labs<br>
+<strong>Domicilio:</strong> España (domicilio fiscal pendiente de constitución formal)<br>
+<strong>CIF/NIF:</strong> Pendiente de asignación<br>
 <strong>Sitio web:</strong> <a href="https://www.getplanit.app/">https://www.getplanit.app</a><br>
 <strong>Email de contacto:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
 <strong>Actividad:</strong> Promoción de la app de planificación social Planit (en desarrollo) y gestión de lista de espera.</p>
@@ -310,9 +347,7 @@ El tratamiento de datos se describe en nuestra <span class="modal-link" data-typ
 No requieren consentimiento según la normativa de cookies para su funcionamiento básico.</p>
 <br>
 <p><strong>2. Servicios de terceros</strong><br>
-Al usar el formulario, los datos se envían a <strong>Formspree</strong>. Al cargar la página pueden solicitarse recursos de:<br>
-- <strong>Google Fonts</strong> (fonts.googleapis.com / fonts.gstatic.com)<br>
-Estos proveedores pueden tratar datos técnicos (IP, dispositivo). Consulta sus políticas de privacidad.</p>
+Al usar el formulario, los datos se envían a <strong>Formspree</strong>. Formspree puede tratar datos técnicos (IP, dispositivo). Consulta su política de privacidad.</p>
 <br>
 <p><strong>3. Tu elección</strong><br>
 Puedes aceptar o rechazar lo no esencial en el banner de cookies. Rechazar no bloquea el acceso al sitio. Puedes borrar el localStorage desde tu navegador.</p>
@@ -382,7 +417,10 @@ Les présentes Conditions sont régies par le droit <strong>espagnol</strong>, s
     privacy: {
       title: "Politique de Confidentialité",
       content: `
-<p><strong>Responsable du traitement :</strong> Buildit Labs · <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
+<p><strong>Responsable du traitement :</strong> Buildit Labs (marque de l'app : Planit)<br>
+<strong>Siège social :</strong> Espagne (siège social en attente de constitution formelle)<br>
+<strong>CIF/NIF :</strong> En attente d'attribution<br>
+<strong>Contact confidentialité :</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a> · <strong>Contact général :</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
 <strong>Version :</strong> juillet 2026 (2026-07-23) · <strong>Site web :</strong> <a href="https://www.getplanit.app/">getplanit.app</a></p>
 <br>
 <p>Cette Politique de Confidentialité décrit comment nous traitons les données personnelles lorsque vous visitez notre site et rejoignez la liste d'attente, conformément au Règlement (UE) 2016/679 (RGPD) et à la loi espagnole applicable en matière de protection des données (LOPDGDD).</p>
@@ -426,7 +464,7 @@ La liste d'attente ne s'adresse à personne de moins de 16 ans. Nous ne collecto
 Nous n'utilisons pas de profilage ni de décisions automatisées produisant des effets juridiques ou similaires significatifs.</p>
 <br>
 <p><strong>11. Données de l'application mobile (Planit)</strong><br>
-Lorsque vous utilisez l'application Planit, nous pouvons traiter : les données de compte (nom, e-mail, avatar facultatif, fournisseur de connexion) ; le contenu des plans (dates, lieux, participants, sondages, activités, dépenses) ; les messages du chat de plan ; les invites/réponses de l'assistant IA (MIA) avec votre consentement ; les jetons push si activés ; et la version d'acceptation des conditions. Les sous-traitants peuvent inclure Google Firebase, Google Gemini, OpenStreetMap/Nominatim (et Google Maps si configuré), Expo/EAS, et Apple/Google pour la connexion. Vous pouvez exporter ou supprimer votre compte depuis Profil dans l'application. Les détails correspondent à la Politique de Confidentialité intégrée à l'application.</p>
+Lorsque vous utilisez l'application Planit, nous pouvons traiter : les données de compte (nom, e-mail, identifiant utilisateur, fournisseur de connexion) ; le contenu des plans (titres, descriptions, dates, lieux, participants, sondages, activités, dépenses) ; les messages du chat de plan ; les invites/réponses de l'assistant IA (MIA) pour fournir le service ; les jetons push si activés ; et la version d'acceptation des conditions. Permissions facultatives de l'appareil : caméra (QR d'invitation), photos (tickets de dépenses), micro et reconnaissance vocale (dictée à MIA), calendrier (export d'activités). Nous traitons aussi les signalements que vous envoyez ou recevez (avec un extrait du message signalé) et la liste des personnes que vous bloquez. Les sous-traitants peuvent inclure Google Firebase, Google Gemini, Sentry (rapports d'erreurs), OpenStreetMap/Nominatim (et Google Maps si configuré), Expo/EAS (aussi envoi des notifications, remises par Apple et Google), et Apple/Google pour la connexion. Vous pouvez exporter ou supprimer votre compte depuis Profil dans l'application. Guide de suppression : <a href="https://www.getplanit.app/eliminar-cuenta/">getplanit.app/eliminar-cuenta</a>. Les détails correspondent à la Politique de Confidentialité intégrée à l'application (version 2026-07-23).</p>
 <br>
 <p><strong>12. Modifications</strong><br>
 Nous pouvons mettre à jour cette politique. La version actuelle est toujours disponible sur ce site web et dans l'application.</p>
@@ -438,6 +476,8 @@ Nous pouvons mettre à jour cette politique. La version actuelle est toujours di
 <p>Conformément à la loi espagnole 34/2002 (LSSI-CE) sur les services de la société de l'information :</p>
 <br>
 <p><strong>Titulaire du site web :</strong> Buildit Labs<br>
+<strong>Siège social :</strong> Espagne (siège social en attente de constitution formelle)<br>
+<strong>CIF/NIF :</strong> En attente d'attribution<br>
 <strong>Site web :</strong> <a href="https://www.getplanit.app/">https://www.getplanit.app</a><br>
 <strong>E-mail de contact :</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
 <strong>Activité :</strong> Promotion de l'application de planification sociale Planit (en cours de développement) et gestion d'une liste d'attente.</p>
@@ -471,9 +511,7 @@ Le traitement des données personnelles est décrit dans notre <span class="moda
 Ces éléments sont nécessaires au fonctionnement de base et ne requièrent pas de consentement au titre des règles ePrivacy.</p>
 <br>
 <p><strong>2. Services tiers</strong><br>
-Lorsque vous utilisez le formulaire de liste d'attente, les données sont envoyées à <strong>Formspree</strong>. Lors du chargement des pages, des ressources peuvent être demandées à :<br>
-- <strong>Google Fonts</strong> (fonts.googleapis.com / fonts.gstatic.com)<br>
-Ces prestataires peuvent traiter des données techniques (IP, informations sur l'appareil). Consultez leurs politiques de confidentialité respectives.</p>
+Lorsque vous utilisez le formulaire de liste d'attente, les données sont envoyées à <strong>Formspree</strong>. Formspree peut traiter des données techniques (IP, informations sur l'appareil). Consultez sa politique de confidentialité.</p>
 <br>
 <p><strong>3. Votre choix</strong><br>
 Vous pouvez accepter ou refuser le traitement non essentiel via la bannière de cookies. Le refus ne bloque pas l'accès au site, mais certaines préférences pourraient ne pas être enregistrées. Vous pouvez supprimer le localStorage via les paramètres de votre navigateur.</p>
@@ -543,7 +581,10 @@ Diese Bedingungen unterliegen dem Recht <strong>Spaniens</strong>, unbeschadet z
     privacy: {
       title: "Datenschutzerklärung",
       content: `
-<p><strong>Verantwortlicher:</strong> Buildit Labs · <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
+<p><strong>Verantwortlicher:</strong> Buildit Labs (App-Marke: Planit)<br>
+<strong>Geschäftssitz:</strong> Spanien (Geschäftssitz ausstehend bis zur formalen Gründung)<br>
+<strong>CIF/NIF:</strong> Noch nicht vergeben<br>
+<strong>Datenschutzkontakt:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a> · <strong>Allgemeiner Kontakt:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
 <strong>Version:</strong> Juli 2026 (2026-07-23) · <strong>Website:</strong> <a href="https://www.getplanit.app/">getplanit.app</a></p>
 <br>
 <p>Diese Datenschutzerklärung beschreibt, wie wir personenbezogene Daten verarbeiten, wenn Sie unsere Website besuchen und der Warteliste beitreten, gemäß der Verordnung (EU) 2016/679 (DSGVO) und dem anwendbaren spanischen Datenschutzrecht (LOPDGDD).</p>
@@ -587,7 +628,7 @@ Die Warteliste richtet sich nicht an Personen unter 16 Jahren. Wir erheben wisse
 Wir verwenden kein Profiling und keine automatisierten Entscheidungen mit rechtlicher oder ähnlich bedeutsamer Wirkung.</p>
 <br>
 <p><strong>11. Daten der mobilen App (Planit)</strong><br>
-Bei Nutzung der Planit-App können wir Folgendes verarbeiten: Kontodaten (Name, E-Mail, optionaler Avatar, Anmeldeanbieter); Planinhalte (Termine, Orte, Teilnehmer, Umfragen, Aktivitäten, Ausgaben); Chat-Nachrichten im Plan; Eingaben/Antworten des KI-Assistenten (MIA) mit Ihrer Einwilligung; Push-Token, sofern aktiviert; und die Version der Bedingungsannahme. Zu den Auftragsverarbeitern können gehören: Google Firebase, Google Gemini, OpenStreetMap/Nominatim (und Google Maps, sofern konfiguriert), Expo/EAS sowie Apple/Google für die Anmeldung. Sie können Ihr Konto über das Profil in der App exportieren oder löschen. Die Einzelheiten entsprechen der In-App-Datenschutzerklärung.</p>
+Bei Nutzung der Planit-App können wir Folgendes verarbeiten: Kontodaten (Name, E-Mail, Benutzerkennung, Anmeldeanbieter); Planinhalte (Titel, Beschreibungen, Termine, Orte, Teilnehmer, Umfragen, Aktivitäten, Ausgaben); Chat-Nachrichten im Plan; Eingaben/Antworten des KI-Assistenten (MIA) zur Erbringung des Dienstes; Push-Token, sofern aktiviert; und die Version der Bedingungsannahme. Optionale Geräteberechtigungen: Kamera (Einladungs-QR), Fotos (Belegfotos für Ausgaben), Mikrofon und Spracherkennung (Diktat an MIA), Kalender (Aktivitäten exportieren). Außerdem verarbeiten wir Meldungen, die Sie senden oder erhalten (mit einem Auszug der gemeldeten Nachricht), und die Liste der von Ihnen blockierten Personen. Zu den Auftragsverarbeitern können gehören: Google Firebase, Google Gemini, Sentry (Fehlerberichte), OpenStreetMap/Nominatim (und Google Maps, sofern konfiguriert), Expo/EAS (auch Versand von Push-Mitteilungen, zugestellt über Apple und Google) sowie Apple/Google für die Anmeldung. Sie können Ihr Konto über das Profil in der App exportieren oder löschen. Anleitung zur Kontolöschung: <a href="https://www.getplanit.app/eliminar-cuenta/">getplanit.app/eliminar-cuenta</a>. Die Einzelheiten entsprechen der In-App-Datenschutzerklärung (Version 2026-07-23).</p>
 <br>
 <p><strong>12. Änderungen</strong><br>
 Wir können diese Richtlinie aktualisieren. Die aktuelle Version ist stets auf dieser Website und in der App verfügbar.</p>
@@ -599,6 +640,8 @@ Wir können diese Richtlinie aktualisieren. Die aktuelle Version ist stets auf d
 <p>Gemäß dem spanischen Gesetz 34/2002 (LSSI-CE) über Dienste der Informationsgesellschaft:</p>
 <br>
 <p><strong>Inhaber der Website:</strong> Buildit Labs<br>
+<strong>Geschäftssitz:</strong> Spanien (Geschäftssitz ausstehend bis zur formalen Gründung)<br>
+<strong>CIF/NIF:</strong> Noch nicht vergeben<br>
 <strong>Website:</strong> <a href="https://www.getplanit.app/">https://www.getplanit.app</a><br>
 <strong>Kontakt-E-Mail:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
 <strong>Tätigkeit:</strong> Bewerbung der sozialen Planungs-App Planit (in Entwicklung) und Verwaltung einer Warteliste.</p>
@@ -632,9 +675,7 @@ Die Verarbeitung personenbezogener Daten wird in unserer <span class="modal-link
 Diese sind für den grundlegenden Betrieb erforderlich und bedürfen nach den ePrivacy-Vorschriften keiner Einwilligung.</p>
 <br>
 <p><strong>2. Dienste Dritter</strong><br>
-Wenn Sie das Wartelistenformular verwenden, werden Daten an <strong>Formspree</strong> gesendet. Beim Laden von Seiten können Ressourcen angefordert werden von:<br>
-- <strong>Google Fonts</strong> (fonts.googleapis.com / fonts.gstatic.com)<br>
-Diese Anbieter können technische Daten verarbeiten (IP, Geräteinformationen). Siehe deren jeweilige Datenschutzerklärungen.</p>
+Wenn Sie das Wartelistenformular verwenden, werden Daten an <strong>Formspree</strong> gesendet. Formspree kann technische Daten verarbeiten (IP, Geräteinformationen). Siehe dessen Datenschutzerklärung.</p>
 <br>
 <p><strong>3. Ihre Wahl</strong><br>
 Sie können die nicht wesentliche Verarbeitung über das Cookie-Banner akzeptieren oder ablehnen. Eine Ablehnung blockiert nicht den Zugang zur Website, jedoch werden manche Einstellungen möglicherweise nicht gespeichert. Sie können den localStorage über Ihre Browsereinstellungen löschen.</p>
@@ -704,7 +745,10 @@ Estes Termos regem-se pela lei de <strong>Espanha</strong>, sem prejuízo dos di
     privacy: {
       title: "Política de Privacidade",
       content: `
-<p><strong>Responsável pelo tratamento:</strong> Buildit Labs · <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
+<p><strong>Responsável pelo tratamento:</strong> Buildit Labs (marca da app: Planit)<br>
+<strong>Sede fiscal:</strong> Espanha (sede fiscal pendente de constituição formal)<br>
+<strong>CIF/NIF:</strong> Pendente de atribuição<br>
+<strong>Contacto privacidade:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a> · <strong>Contacto geral:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
 <strong>Versão:</strong> julho de 2026 (2026-07-23) · <strong>Website:</strong> <a href="https://www.getplanit.app/">getplanit.app</a></p>
 <br>
 <p>Esta Política de Privacidade descreve como tratamos os dados pessoais quando visita o nosso site e se inscreve na lista de espera, em conformidade com o Regulamento (UE) 2016/679 (RGPD) e a legislação espanhola aplicável em matéria de proteção de dados (LOPDGDD).</p>
@@ -748,7 +792,7 @@ A lista de espera não se destina a pessoas com menos de 16 anos. Não recolhemo
 Não utilizamos definição de perfis nem decisões automatizadas com efeitos jurídicos ou similarmente significativos.</p>
 <br>
 <p><strong>11. Dados da aplicação móvel (Planit)</strong><br>
-Ao utilizar a aplicação Planit, podemos tratar: dados de conta (nome, email, avatar opcional, fornecedor de início de sessão); conteúdo dos planos (datas, locais, participantes, sondagens, atividades, despesas); mensagens de chat do plano; pedidos/respostas do assistente de IA (MIA) com o seu consentimento; tokens push, caso ativados; e a versão de aceitação dos termos. Os subcontratantes podem incluir Google Firebase, Google Gemini, OpenStreetMap/Nominatim (e Google Maps, se configurado), Expo/EAS, e Apple/Google para início de sessão. Pode exportar ou eliminar a sua conta a partir do Perfil na aplicação. Os detalhes correspondem à Política de Privacidade dentro da aplicação.</p>
+Ao utilizar a aplicação Planit, podemos tratar: dados de conta (nome, email, identificador de utilizador, fornecedor de início de sessão); conteúdo dos planos (títulos, descrições, datas, locais, participantes, sondagens, atividades, despesas); mensagens de chat do plano; pedidos/respostas do assistente de IA (MIA) para prestar o serviço; tokens push, caso ativados; e a versão de aceitação dos termos. Permissões opcionais do dispositivo: câmara (QR de convite), fotos (recibos de despesas), microfone e reconhecimento de voz (ditado à MIA), calendário (exportar atividades). Também tratamos as denúncias que envia ou recebe (com um excerto da mensagem denunciada) e a lista de pessoas que bloqueia. Os subcontratantes podem incluir Google Firebase, Google Gemini, Sentry (relatórios de erros), OpenStreetMap/Nominatim (e Google Maps, se configurado), Expo/EAS (também envio de notificações, entregues pela Apple e pela Google), e Apple/Google para início de sessão. Pode exportar ou eliminar a sua conta a partir do Perfil na aplicação. Guia de eliminação: <a href="https://www.getplanit.app/eliminar-cuenta/">getplanit.app/eliminar-cuenta</a>. Os detalhes correspondem à Política de Privacidade dentro da aplicação (versão 2026-07-23).</p>
 <br>
 <p><strong>12. Alterações</strong><br>
 Podemos atualizar esta política. A versão atual está sempre disponível neste website e na aplicação.</p>
@@ -760,6 +804,8 @@ Podemos atualizar esta política. A versão atual está sempre disponível neste
 <p>Em cumprimento da Lei espanhola 34/2002 (LSSI-CE) sobre serviços da sociedade da informação:</p>
 <br>
 <p><strong>Titular do website:</strong> Buildit Labs<br>
+<strong>Sede fiscal:</strong> Espanha (sede fiscal pendente de constituição formal)<br>
+<strong>CIF/NIF:</strong> Pendente de atribuição<br>
 <strong>Website:</strong> <a href="https://www.getplanit.app/">https://www.getplanit.app</a><br>
 <strong>Email de contacto:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
 <strong>Atividade:</strong> Promoção da aplicação de planeamento social Planit (em desenvolvimento) e gestão de uma lista de espera.</p>
@@ -793,9 +839,7 @@ O tratamento de dados pessoais está descrito na nossa <span class="modal-link" 
 Estes são necessários para o funcionamento básico e não requerem consentimento nos termos das regras de ePrivacy.</p>
 <br>
 <p><strong>2. Serviços de terceiros</strong><br>
-Quando utiliza o formulário da lista de espera, os dados são enviados para a <strong>Formspree</strong>. Ao carregar as páginas, podem ser solicitados recursos a:<br>
-- <strong>Google Fonts</strong> (fonts.googleapis.com / fonts.gstatic.com)<br>
-Estes fornecedores podem tratar dados técnicos (IP, informações do dispositivo). Consulte as respetivas políticas de privacidade.</p>
+Quando utiliza o formulário da lista de espera, os dados são enviados para a <strong>Formspree</strong>. A Formspree pode tratar dados técnicos (IP, informações do dispositivo). Consulte a sua política de privacidade.</p>
 <br>
 <p><strong>3. A sua escolha</strong><br>
 Pode aceitar ou rejeitar o tratamento não essencial através do banner de cookies. Rejeitar não bloqueia o acesso ao site, mas algumas preferências podem não ser guardadas. Pode eliminar o localStorage através das definições do seu navegador.</p>
@@ -865,7 +909,10 @@ I presenti Termini sono regolati dalla legge <strong>spagnola</strong>, fatti sa
     privacy: {
       title: "Informativa sulla Privacy",
       content: `
-<p><strong>Titolare del trattamento:</strong> Buildit Labs · <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
+<p><strong>Titolare del trattamento:</strong> Buildit Labs (marchio dell'app: Planit)<br>
+<strong>Domicilio fiscale:</strong> Spagna (domicilio fiscale in attesa di costituzione formale)<br>
+<strong>CIF/NIF:</strong> In attesa di assegnazione<br>
+<strong>Contatto privacy:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a> · <strong>Contatto generale:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
 <strong>Versione:</strong> luglio 2026 (2026-07-23) · <strong>Sito web:</strong> <a href="https://www.getplanit.app/">getplanit.app</a></p>
 <br>
 <p>La presente Informativa sulla Privacy descrive come trattiamo i dati personali quando visiti il nostro sito e ti iscrivi alla lista d'attesa, in conformità al Regolamento (UE) 2016/679 (GDPR) e alla normativa spagnola applicabile in materia di protezione dei dati (LOPDGDD).</p>
@@ -909,7 +956,7 @@ La lista d'attesa non è rivolta a persone di età inferiore ai 16 anni. Non rac
 Non utilizziamo profilazione né decisioni automatizzate con effetti giuridici o similmente significativi.</p>
 <br>
 <p><strong>11. Dati dell'app mobile (Planit)</strong><br>
-Quando utilizzi l'app Planit, potremmo trattare: dati dell'account (nome, email, avatar facoltativo, provider di accesso); contenuto dei piani (date, luoghi, partecipanti, sondaggi, attività, spese); messaggi chat del piano; richieste/risposte dell'assistente IA (MIA) con il tuo consenso; token push, se attivati; e versione di accettazione dei termini. I responsabili del trattamento potrebbero includere Google Firebase, Google Gemini, OpenStreetMap/Nominatim (e Google Maps, se configurato), Expo/EAS e Apple/Google per l'accesso. Puoi esportare o eliminare il tuo account dal Profilo nell'app. I dettagli corrispondono all'Informativa sulla Privacy presente nell'app.</p>
+Quando utilizzi l'app Planit, potremmo trattare: dati dell'account (nome, email, identificativo utente, provider di accesso); contenuto dei piani (titoli, descrizioni, date, luoghi, partecipanti, sondaggi, attività, spese); messaggi chat del piano; richieste/risposte dell'assistente IA (MIA) per fornire il servizio; token push, se attivati; e versione di accettazione dei termini. Permessi facoltativi del dispositivo: fotocamera (QR invito), foto (scontrini spese), microfono e riconoscimento vocale (detta a MIA), calendario (esporta attività). Trattiamo anche le segnalazioni che invii o ricevi (con un estratto del messaggio segnalato) e l'elenco delle persone che blocchi. I responsabili del trattamento potrebbero includere Google Firebase, Google Gemini, Sentry (segnalazioni di errori), OpenStreetMap/Nominatim (e Google Maps, se configurato), Expo/EAS (anche invio delle notifiche, consegnate da Apple e Google) e Apple/Google per l'accesso. Puoi esportare o eliminare il tuo account dal Profilo nell'app. Guida eliminazione account: <a href="https://www.getplanit.app/eliminar-cuenta/">getplanit.app/eliminar-cuenta</a>. I dettagli corrispondono all'Informativa sulla Privacy presente nell'app (versione 2026-07-23).</p>
 <br>
 <p><strong>12. Modifiche</strong><br>
 Potremmo aggiornare questa informativa. La versione attuale è sempre disponibile su questo sito web e nell'app.</p>
@@ -921,6 +968,8 @@ Potremmo aggiornare questa informativa. La versione attuale è sempre disponibil
 <p>In conformità alla Legge spagnola 34/2002 (LSSI-CE) sui servizi della società dell'informazione:</p>
 <br>
 <p><strong>Titolare del sito web:</strong> Buildit Labs<br>
+<strong>Domicilio fiscale:</strong> Spagna (domicilio fiscale in attesa di costituzione formale)<br>
+<strong>CIF/NIF:</strong> In attesa di assegnazione<br>
 <strong>Sito web:</strong> <a href="https://www.getplanit.app/">https://www.getplanit.app</a><br>
 <strong>Email di contatto:</strong> <a href="mailto:hello@getplanit.app">hello@getplanit.app</a><br>
 <strong>Attività:</strong> Promozione dell'app di pianificazione sociale Planit (in fase di sviluppo) e gestione di una lista d'attesa.</p>
@@ -954,9 +1003,7 @@ Il trattamento dei dati personali è descritto nella nostra <span class="modal-l
 Questi sono necessari per il funzionamento di base e non richiedono consenso ai sensi delle norme ePrivacy.</p>
 <br>
 <p><strong>2. Servizi di terze parti</strong><br>
-Quando utilizzi il modulo della lista d'attesa, i dati vengono inviati a <strong>Formspree</strong>. Durante il caricamento delle pagine, potrebbero essere richieste risorse da:<br>
-- <strong>Google Fonts</strong> (fonts.googleapis.com / fonts.gstatic.com)<br>
-Questi fornitori potrebbero trattare dati tecnici (IP, informazioni sul dispositivo). Consulta le rispettive informative sulla privacy.</p>
+Quando utilizzi il modulo della lista d'attesa, i dati vengono inviati a <strong>Formspree</strong>. Formspree potrebbe trattare dati tecnici (IP, informazioni sul dispositivo). Consulta la sua informativa sulla privacy.</p>
 <br>
 <p><strong>3. La tua scelta</strong><br>
 Puoi accettare o rifiutare il trattamento non essenziale tramite il banner dei cookie. Il rifiuto non blocca l'accesso al sito, ma alcune preferenze potrebbero non essere salvate. Puoi eliminare il localStorage dalle impostazioni del tuo browser.</p>
