@@ -42,8 +42,8 @@
   <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon.png">
   <link rel="apple-touch-icon" sizes="192x192" href="./assets/icon-192.png">
   <link rel="preload" as="font" type="font/woff" href="./assets/fonts/outfit-800.woff" crossorigin>
-  <link rel="preload" as="image" href="./assets/scenes/hola.webp" fetchpriority="high">
   <link rel="stylesheet" href="./index.css?v=20261222">
+  <link rel="stylesheet" href="./home.css?v=20261223">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -168,16 +168,16 @@
   }
   </script>
 </head>
-<body>
+<body class="home at-top">
 <header id="site-header" class="site-header">
   <div class="header-shell">
     <a href="./" class="site-logo-link" aria-label="Planit — inicio">
-      <img src="./assets/logo-red.png" alt="Planit" class="site-logo" width="407" height="160">
+      <img src="./assets/logo-red.png" alt="Planit" class="site-logo logo-red" width="407" height="160">
+      <img src="./assets/logo-white.png" alt="Planit" class="site-logo logo-white" width="705" height="277">
     </a>
     <nav class="header-nav" aria-label="Principal">
       <a href="#process" data-lang="nav-process">Cómo funciona</a>
       <a href="#features" data-lang="nav-features">Funciones</a>
-      <a href="#compare" data-lang="nav-compare">Por qué</a>
       <a href="#faq" data-lang="nav-faq">FAQ</a>
       <a href="./blog/" data-lang="nav-guides">Guías</a>
     </nav>
@@ -190,7 +190,6 @@
     <nav id="mobile-nav" class="mobile-nav" aria-label="Navegación móvil">
       <a href="#process" data-lang="nav-process">Cómo funciona</a>
       <a href="#features" data-lang="nav-features">Funciones</a>
-      <a href="#compare" data-lang="nav-compare">Por qué</a>
       <a href="#faq" data-lang="nav-faq">FAQ</a>
       <a href="./blog/" data-lang="nav-guides">Guías</a>
     </nav>
@@ -198,58 +197,80 @@
 </header>
 
 <main>
-  <section class="hero" id="top">
-    <div class="container hero-layout">
-      <div>
-        <h1 class="hero-title" data-lang="hero-title">Organiza planes y viajes con amigos sin el caos del grupo</h1>
-        <p class="hero-lede" data-lang="hero-lede">Votad la fecha, repartid los gastos y tened el plan siempre a mano.</p>
-        <div class="hero-actions">
-          <a href="#cta" class="btn-primary" data-lang="notify-me-cta">Avísame cuando esté disponible</a>
-          <a href="#process" class="btn-ghost" data-lang="nav-process">Cómo funciona</a>
-        </div>
-        <p class="hero-note" data-lang="hero-coming">Próximamente en iOS y Android</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <img src="./assets/scenes/hola.webp" alt="" width="811" height="860" fetchpriority="high">
-        <div class="phone"><img src="./assets/screens/home.webp" alt="" width="780" height="1600"></div>
-      </div>
+  <section class="stage" id="top">
+    <h1 class="stage-title" data-lang="hero-title">Del caos al plan.</h1>
+    <p class="stage-lede" data-lang="hero-lede">Organiza planes y viajes con amigos: votad la fecha, repartid los gastos y tenedlo todo en un sitio.</p>
+    <div class="stage-actions">
+      <a href="#cta" class="btn-primary btn-white" data-lang="notify-me-cta">Avísame cuando esté disponible</a>
+      <button type="button" id="pile-toggle" class="btn-primary btn-ink" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span data-lang="pile-order">Pon orden</span>
+      </button>
+    </div>
+    <p class="stage-note" data-lang="hero-coming">Próximamente en iOS y Android</p>
+    <div class="pile" id="pile" aria-hidden="true">
+      <div class="plan-card"><strong data-lang="pile-plan">Finde en Cádiz</strong></div>
+      <div class="bit" data-size="1.15"><img src="./assets/home/hola.webp" alt="" draggable="false"></div>
+      <div class="bit bit-say"><span class="bit-ask" data-lang="say-1">¿pero cuándo quedamos?</span><span class="bit-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-lang="row-1">Sábado 15 de mayo</span></span></div>
+      <div class="bit" data-size="1.1"><img src="./assets/home/maleta-lila.webp" alt="" draggable="false"></div>
+      <div class="bit" data-size="0.85"><img src="./assets/home/calendario.webp" alt="" draggable="false"></div>
+      <div class="bit bit-say"><span class="bit-ask" data-lang="say-2">¿y dónde cenamos?</span><span class="bit-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-lang="row-2">Cena en el puerto, 21:00</span></span></div>
+      <div class="bit" data-size="1.1"><img src="./assets/home/lila.webp" alt="" draggable="false"></div>
+      <div class="bit" data-size="1.25" data-wide><img src="./assets/home/brindis.webp" alt="" draggable="false"></div>
+      <div class="bit" data-size="1.1"><img src="./assets/home/mia.webp" alt="" draggable="false"></div>
+      <div class="bit bit-say"><span class="bit-ask" data-lang="say-3">¿cuánto te debo?</span><span class="bit-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-lang="row-3">38 € cada uno</span></span></div>
+      <div class="bit" data-size="1.1" data-wide><img src="./assets/home/maleta-verde.webp" alt="" draggable="false"></div>
+      <div class="bit" data-size="0.6"><img src="./assets/home/hecho.webp" alt="" draggable="false"></div>
+      <div class="bit bit-say"><span class="bit-ask" data-lang="say-4">lo dije arriba, mirad</span><span class="bit-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span data-lang="row-4">8 de 8 apuntados</span></span></div>
+      <div class="bit" data-size="1.1" data-wide><img src="./assets/home/yoga.webp" alt="" draggable="false"></div>
+      <div class="bit" data-size="0.55" data-wide><img src="./assets/home/sol.webp" alt="" draggable="false"></div>
     </div>
   </section>
 
-  <section class="section section--band">
-    <div class="container">
-      <div class="section-heading"><h2 data-lang="occ-title">Un plan para cada ocasión</h2></div>
-      <ul class="occasions">
-        <li><img src="./assets/scenes/viaje.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span data-lang="occ-viaje">Viajes</span></li>
-        <li><img src="./assets/scenes/cena.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span data-lang="occ-cena">Cenas</span></li>
-        <li><img src="./assets/scenes/cumple.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span data-lang="occ-cumple">Cumpleaños</span></li>
-        <li><img src="./assets/scenes/playa.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span data-lang="occ-playa">Días de playa</span></li>
-        <li><img src="./assets/scenes/camping.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span data-lang="occ-camping">Campings</span></li>
-        <li><img src="./assets/scenes/cine.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span data-lang="occ-cine">Noches de cine</span></li>
-        <li><img src="./assets/scenes/boda.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span data-lang="occ-boda">Bodas</span></li>
-        <li><img src="./assets/scenes/partido.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span data-lang="occ-partido">Partidos</span></li>
-      </ul>
+  <section class="moments" id="moments">
+    <div class="moments-track">
+      <div class="moments-view">
+        <div class="moments-copy">
+          <h2 data-lang="occ-title">Un plan para</h2>
+          <ul class="wheel">
+            <li data-bg="#cdeadf" class="is-on" data-lang="occ-viaje">Viajes</li>
+            <li data-bg="#f9efe2" data-lang="occ-cena">Cenas</li>
+            <li data-bg="#e4dbf7" data-lang="occ-cine">Noches de cine</li>
+            <li data-bg="#ff033e" data-fg="#fff" data-lang="occ-boda">Bodas</li>
+            <li data-bg="#f9efe2" data-lang="occ-camping">Campings</li>
+            <li data-bg="#ff033e" data-fg="#fff" data-lang="occ-playa">Días de playa</li>
+            <li data-bg="#f9efe2" data-lang="occ-partido">Partidos</li>
+            <li data-bg="#f9efe2" data-lang="occ-cumple">Cumpleaños</li>
+          </ul>
+        </div>
+        <div class="moments-art" aria-hidden="true">
+          <img src="./assets/home/viaje.webp" alt="" class="is-on" loading="lazy" decoding="async">
+          <img src="./assets/home/cena.webp" alt="" class="melt" loading="lazy" decoding="async">
+          <img src="./assets/home/cine.webp" alt="" loading="lazy" decoding="async">
+          <img src="./assets/home/boda.webp" alt="" class="melt" loading="lazy" decoding="async">
+          <img src="./assets/home/camping.webp" alt="" class="melt" loading="lazy" decoding="async">
+          <img src="./assets/home/playa.webp" alt="" class="melt" loading="lazy" decoding="async">
+          <img src="./assets/home/partido.webp" alt="" class="melt" loading="lazy" decoding="async">
+          <img src="./assets/home/cumple.webp" alt="" class="melt" loading="lazy" decoding="async">
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section" id="process">
     <div class="container">
       <div class="section-heading"><h2 data-lang="process-title">De la idea al plan, en tres pasos</h2></div>
-      <ol class="steps">
-        <li>
-          <img src="./assets/scenes/plans.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-          <h3 data-lang="step-1-title">Crea el plan</h3>
-          <p data-lang="step-1-desc">Crea el plan y añade actividades con fechas, lugares y detalles.</p>
+      <ol class="stack">
+        <li style="--n:0;--c:var(--lila)">
+          <div><h3 data-lang="step-1-title">Crea el plan</h3><p data-lang="step-1-desc">Crea el plan y añade actividades con fechas, lugares y detalles.</p></div>
+          <div class="stack-art" aria-hidden="true"><div class="phone"><img src="./assets/screens/acts.webp" alt="" width="780" height="1600" loading="lazy" decoding="async"></div><img class="peek" src="./assets/home/lila.webp" alt="" loading="lazy"></div>
         </li>
-        <li>
-          <img src="./assets/scenes/invite.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-          <h3 data-lang="step-2-title">Invita al grupo</h3>
-          <p data-lang="step-2-desc">Comparte un código, un enlace o un QR. Propón opciones y reparte gastos.</p>
+        <li style="--n:1;--c:var(--cream)">
+          <div><h3 data-lang="step-2-title">Invita al grupo</h3><p data-lang="step-2-desc">Comparte un código, un enlace o un QR. Propón opciones y reparte gastos.</p></div>
+          <div class="stack-art" aria-hidden="true"><img class="duo-a" src="./assets/home/rojo-qr.webp" alt="" loading="lazy"><img class="duo-link" src="./assets/home/enlace.webp" alt="" loading="lazy"><img class="duo-b" src="./assets/home/verde.webp" alt="" loading="lazy"></div>
         </li>
-        <li>
-          <img src="./assets/scenes/done.webp" alt="" width="640" height="640" loading="lazy" decoding="async">
-          <h3 data-lang="step-3-title">Decide y organiza</h3>
-          <p data-lang="step-3-desc">Vota en encuestas, chatea en el plan, reparte gastos y recibe recordatorios.</p>
+        <li style="--n:2;--c:var(--mint)">
+          <div><h3 data-lang="step-3-title">Decide y organiza</h3><p data-lang="step-3-desc">Vota en encuestas, chatea en el plan, reparte gastos y recibe recordatorios.</p></div>
+          <div class="stack-art" aria-hidden="true"><div class="phone"><img src="./assets/screens/vote.webp" alt="" width="780" height="1600" loading="lazy" decoding="async"></div><img class="peek" src="./assets/home/rojo-bien.webp" alt="" loading="lazy"></div>
         </li>
       </ol>
     </div>
@@ -261,72 +282,48 @@
         <h2 data-lang="features-title">Todo lo que necesitas para planear con amigos</h2>
         <p data-lang="features-subtitle">Encuestas, gastos, invitaciones, chat y MIA. Sin hojas de cálculo ni hilos perdidos.</p>
       </div>
-      <div class="features">
-        <article class="feature">
-          <div class="feature-text">
-            <h3 data-lang="f3-title">Encuestas</h3>
-            <p data-lang="f3-desc">El grupo decide fechas y lugares votando opciones hasta cerrar la decisión.</p>
+      <div class="play">
+        <article class="tile tile--wide" id="demo-vote" style="--c:var(--mint)">
+          <h3 data-lang="f3-title">Encuestas</h3>
+          <p data-lang="f3-desc">El grupo decide fechas y lugares votando opciones hasta cerrar la decisión.</p>
+          <div class="ballot">
+            <button type="button" aria-pressed="false"><span data-lang="v-a">Sábado 15</span><span></span></button>
+            <button type="button" aria-pressed="false"><span data-lang="v-b">Domingo 16</span><span></span></button>
+            <button type="button" aria-pressed="false"><span data-lang="v-c">El finde siguiente</span><span></span></button>
           </div>
-          <div class="feature-shot"><div class="phone"><img src="./assets/screens/vote.webp" alt="" width="780" height="1600" loading="lazy" decoding="async"></div></div>
+          <output aria-live="polite"></output>
         </article>
-        <article class="feature">
-          <div class="feature-text">
-            <h3 data-lang="f2-title">Dividir gastos</h3>
-            <p data-lang="f2-desc">Registra gastos, saldos y quién debe a quién. Cuentas claras para todo el grupo.</p>
-          </div>
-          <div class="feature-shot"><div class="phone"><img src="./assets/screens/money.webp" alt="" width="780" height="1600" loading="lazy" decoding="async"></div></div>
+        <article class="tile tile--wide" id="demo-split" style="--c:var(--cream)">
+          <h3 data-lang="f2-title">Dividir gastos</h3>
+          <p class="split-total"></p>
+          <p class="split-each" data-lang="split-each">cada uno</p>
+          <div class="crew" aria-hidden="true"></div>
+          <label class="range"><span data-lang="split-total">Total</span><b></b><input type="range" min="20" max="600" step="10" value="240"></label>
+          <label class="range"><span data-lang="split-people">Personas</span><b></b><input type="range" min="2" max="8" value="4"></label>
         </article>
-        <article class="feature">
-          <div class="feature-text">
-            <h3 data-lang="f1-title">Planes y actividades</h3>
-            <p data-lang="f1-desc">Crea el plan y organiza actividades: fechas, lugares, notas y responsables.</p>
+        <article class="tile tile--full" id="demo-mia" style="--c:var(--lila)">
+          <div>
+            <img class="mia-face" src="./assets/home/mia.webp" alt="" width="360" height="360" loading="lazy">
+            <h3 data-lang="f7-title">MIA, tu asistente</h3>
+            <p data-lang="f7-desc">Dile qué os apetece y te propone un plan con actividades. Tú decides qué se guarda.</p>
+            <div class="chips" role="group" data-lang-aria="mia-ask" aria-label="Pídele algo">
+              <button type="button" data-lang="m1">Finde de playa</button>
+              <button type="button" data-lang="m2">Cena de viernes</button>
+              <button type="button" data-lang="m3">Cumple sorpresa</button>
+            </div>
           </div>
-          <div class="feature-shot"><div class="phone"><img src="./assets/screens/acts.webp" alt="" width="780" height="1600" loading="lazy" decoding="async"></div></div>
+          <div class="mia-plan" aria-live="polite"><strong></strong><ul></ul></div>
         </article>
-      </div>
-      <ul class="extras">
-        <li><img src="./assets/mia.png" alt="" width="72" height="72" loading="lazy" decoding="async"><h3 data-lang="f7-title">MIA, tu asistente</h3><p data-lang="f7-desc">Dile qué os apetece y te propone un plan con actividades. Tú decides qué se guarda.</p></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><h3 data-lang="f8-title">Chat del plan</h3><p data-lang="f8-desc">Lo que habláis se queda junto al plan, sin perderse entre otros grupos.</p></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3 data-lang="f6-title">Participantes</h3><p data-lang="f6-desc">Todo el grupo ve el mismo plan. Roles, invitaciones y estado compartido.</p></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg><h3 data-lang="f4-title">Notificaciones</h3><p data-lang="f4-desc">Recordatorios y avisos para que nadie se pierda un plazo ni una actualización.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="compare">
-    <div class="container">
-      <div class="section-heading">
-        <h2 data-lang="compare-title">Deja el caos del grupo atrás</h2>
-        <p data-lang="compare-subtitle">El mismo viaje, primero en un chat y después en Planit.</p>
-      </div>
-      <div class="versus">
-        <div class="versus-card">
-          <h3 data-lang="compare-left">Chat grupal</h3>
-          <div class="chat">
-            <p data-lang="compare-chat-1">Ana: ¿cuándo vamos?</p>
-            <p data-lang="compare-chat-2">Luis: no sé, mirad arriba</p>
-            <p data-lang="compare-chat-3">María: ???</p>
-            <p class="is-lost" data-lang="compare-chat-lost">… 47 mensajes después …</p>
-            <p class="is-me" data-lang="compare-chat-4">Yo: ¿alguien tiene Planit?</p>
-          </div>
-          <p class="versus-foot" data-lang="compare-chat-warn">Todo mezclado · fechas perdidas · gastos sin repartir</p>
-        </div>
-        <div class="versus-card versus-card--planit">
-          <h3 data-lang="compare-right">Planit</h3>
-          <ul class="vote">
-            <li class="is-win" style="--p:88%"><span data-lang="mock-vote-opt">15–20 jul</span><span data-lang="mock-vote-opt-count">7 votos</span></li>
-            <li style="--p:50%"><span data-lang="mock-vote-base">22–28 jul</span><span data-lang="mock-vote-base-count">4 votos</span></li>
-            <li style="--p:12%"><span data-lang="mock-vote-pes">Agosto</span><span data-lang="mock-vote-pes-count">1 voto</span></li>
-          </ul>
-          <p class="versus-foot" data-lang="compare-tag-dates">Fecha ganadora · 15–20 jul</p>
-        </div>
+        <article class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><h3 data-lang="f8-title">Chat del plan</h3><p data-lang="f8-desc">Lo que habláis se queda junto al plan, sin perderse entre otros grupos.</p></article>
+        <article class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3 data-lang="f6-title">Participantes</h3><p data-lang="f6-desc">Todo el grupo ve el mismo plan. Roles, invitaciones y estado compartido.</p></article>
+        <article class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg><h3 data-lang="f4-title">Notificaciones</h3><p data-lang="f4-desc">Recordatorios y avisos para que nadie se pierda un plazo ni una actualización.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="section section--band" id="faq">
-    <div class="container">
-      <div class="section-heading"><h2 data-lang="faq-title">Lo que suele preguntarse</h2></div>
+  <section class="section" id="faq">
+    <div class="container ask">
+      <div class="section-heading ask-side"><h2 data-lang="faq-title">Lo que suele preguntarse</h2><img src="./assets/home/yoga.webp" alt="" loading="lazy"></div>
       <div class="faq-list">
         <details class="faq-item">
           <summary data-lang="faq-q1">¿Planit es gratis?</summary>
@@ -364,13 +361,12 @@
     </div>
   </section>
 
-  <section class="section" id="cta">
+  <section class="finale" id="cta">
     <div class="container">
-      <div class="cta-card">
-        <div class="cta-copy">
+      <div class="finale-in">
+        <div>
           <h2 data-lang="cta-title">¿Quieres ser de los primeros?</h2>
           <p data-lang="cta-subtitle">Lista de espera para el lanzamiento en iOS y Android.</p>
-          <img src="./assets/scenes/viaje.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
         </div>
         <form id="waitlist-form" class="waitlist-form" method="POST">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
@@ -397,6 +393,7 @@
         </form>
       </div>
     </div>
+    <div class="finale-crew" aria-hidden="true"><img src="./assets/home/maleta-lila.webp" alt="" style="--d:0" loading="lazy"><img src="./assets/home/hola.webp" alt="" style="--d:1" loading="lazy"><img src="./assets/home/lila.webp" alt="" style="--d:2" loading="lazy"><img src="./assets/home/maleta-verde.webp" alt="" style="--d:3" loading="lazy"><img src="./assets/home/mia.webp" alt="" style="--d:4" loading="lazy"></div>
   </section>
 </main>
 
@@ -466,5 +463,6 @@
 </div>
 
 <script src="./site.js?v=20261222" defer></script>
+<script src="./home.js?v=20261223" defer></script>
 </body>
 </html>

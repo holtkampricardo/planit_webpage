@@ -65,3 +65,13 @@ In `site.js`:
 
 - `formspreeEndpoint`
 - `contactEmail` / `supportEmail`
+
+## Portada
+
+`index.html` usa `index.css` (común) y además `home.css` y `home.js`, solo suyos:
+
+- **Portada:** los monos y los mensajes caen con física propia, sin librerías. "Pon orden" los convierte en un plan. Con "reducir movimiento" activado no hay caída ni animaciones.
+- **Ocasiones:** el fondo de la sección toma el color de cada escena (`data-bg`).
+- **Pruébalo:** encuesta, reparto y MIA son demostraciones: no envían ni guardan nada.
+- Los textos propios de la portada están al principio de `home.js`, en los seis idiomas.
+- Las imágenes van en `assets/home/` (monos sueltos, con transparencia).

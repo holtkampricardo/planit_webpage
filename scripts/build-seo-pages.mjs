@@ -275,6 +275,11 @@ ${toolScript}
 }
 
 /** Escena que abre cada guía. Fondo crema en las que no son sobre rojo de marca. */
+const SCENE_TINT = {
+  viaje: '#cdeadf', done: '#cdeadf', plans: '#cdeadf',
+  cine: '#e4dbf7', invite: '#e4dbf7', mia: '#e4dbf7',
+  gastos: '#f9efe2', partido: '#f9efe2', camping: '#f9efe2', cena: '#f9efe2', cumple: '#f9efe2',
+};
 const SCENES = {
   soporte: ['hola', 'red'],
   'organizar-despedida': ['boda', 'red'],
@@ -299,7 +304,9 @@ const SCENES = {
 function sceneHtml(slug, prefix) {
   const scene = SCENES[slug];
   if (!scene) return '';
-  const style = scene[1] === 'cream' ? ' style="--scene:#f9efe2"' : '';
+  // Fondo que rodea la escena: el mismo color que lleva dentro la imagen.
+  const tint = SCENE_TINT[scene[0]];
+  const style = tint ? ` style="--scene:${tint}"` : '';
   return `<img class="content-scene" src="${prefix}assets/scenes/${scene[0]}.webp" alt="" width="640" height="640" decoding="async"${style}>`;
 }
 
