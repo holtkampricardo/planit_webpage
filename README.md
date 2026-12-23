@@ -28,7 +28,7 @@ Static landing + SEO pages for [Planit](https://www.getplanit.app/), by Buildit 
 | `sitemap.xml` | Search sitemap |
 | `invite/`, `share/`, `open-app.*` | What people see when they open an app link without the app (set store URLs in `open-app.js` at launch) |
 | `404.html` | Not found; redirects old `/invite/CODE` links |
-| `.well-known/apple-app-site-association` | iOS Universal Links (replace `TEAMID` before go-live) |
+| `.well-known/apple-app-site-association` | iOS Universal Links (Team ID puesto) |
 | `.well-known/assetlinks.json` | Android App Links (replace SHA256 fingerprint from EAS) |
 
 ## Local preview

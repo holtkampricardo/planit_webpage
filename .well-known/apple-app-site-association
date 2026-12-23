@@ -3,7 +3,7 @@
     "apps": [],
     "details": [
       {
-        "appID": "TEAMID.app.getplanit",
+        "appID": "65N5D6643L.app.getplanit",
         "paths": ["/invite/*", "/share/*"]
       }
     ]

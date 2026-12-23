@@ -4,7 +4,7 @@
     "target": {
       "namespace": "android_app",
       "package_name": "app.getplanit",
-      "sha256_cert_fingerprints": ["REPLACE_WITH_SHA256_FROM_EAS_CREDENTIALS"]
+      "sha256_cert_fingerprints": ["08:05:EC:7C:64:6F:F5:EE:3E:57:BF:98:65:AB:42:55:91:ED:24:47:8B:13:DE:91:5C:E3:68:38:3A:3F:AC:06"]
     }
   }
 ]
