@@ -579,14 +579,14 @@ ${featureTruthDe}
   },
 
   'blog/como-organizar-viaje-con-amigos': {
-    title: 'Wie man eine Reise mit Freunden Schritt für Schritt organisiert (2026) | Planit',
+    title: 'Wie man eine Reise mit Freunden Schritt für Schritt organisiert (2027) | Planit',
     description:
       'Leitfaden zur Organisation einer Gruppenreise: Ziel, Termine, Budget, Buchungen, Reiseroute und Ausgaben. Klare Methode + wie Planit hilft.',
     h1: 'Wie man eine Reise mit Freunden Schritt für Schritt organisiert',
     lede: 'Eine einfache Methode, damit die Reise zustande kommt: entscheiden, verpflichten, organisieren und abrechnen.',
     eyebrow: 'Leitfaden · Reisen',
     bodyHtml: `
-<p>Aktualisiert am 06.08.2026. Für Freundesgruppen erstellt.</p>
+<p>Aktualisiert am 01.01.2027. Für Freundesgruppen erstellt.</p>
 <h2>1. Benenne einen Organisator (oder zwei)</h2>
 <p>Ohne Planverantwortlichen treibt niemand voran. Der Organisator zahlt nicht für alles — er hält nur den Faden fest.</p>
 <h2>2. Lege Termine vor dem Ziel fest (oder umgekehrt, aber eines zuerst)</h2>

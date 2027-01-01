@@ -15,6 +15,9 @@ import { pagesIt, blogIndexIt, toolsIt, miaDemoIt } from './seo-it.mjs';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const TODAY = '2026-09-14';
+/** Páginas revisadas después de TODAY. */
+const REVISED = { 'blog/como-organizar-viaje-con-amigos': '2027-01-01' };
+const modified = (slug) => REVISED[slug.replace(/\/$/, '')] ?? TODAY;
 const BASE = 'https://www.getplanit.app';
 
 function depthPrefix(slug) {
@@ -63,7 +66,7 @@ function shell({
       description,
       isPartOf: { '@id': `${BASE}/#website` },
       inLanguage: 'es-ES',
-      dateModified: TODAY,
+      dateModified: modified(url.replace(`${BASE}/`, '')),
     },
   ];
   if (faqSchema) graph.push(faqSchema);
@@ -959,14 +962,14 @@ const blogIndexBody = `
 const blogPosts = [
   {
     slug: 'blog/como-organizar-viaje-con-amigos',
-    title: 'Cómo organizar un viaje con amigos paso a paso (2026) | Planit',
+    title: 'Cómo organizar un viaje con amigos paso a paso (2027) | Planit',
     description:
       'Guía para organizar un viaje en grupo: destino, fechas, presupuesto, reservas, itinerario y gastos. Método claro + cómo ayuda Planit.',
     h1: 'Cómo organizar un viaje con amigos paso a paso',
     lede: 'Un método simple para que el viaje salga: decidir, comprometerse, organizar y liquidar.',
     eyebrow: 'Guía · Viajes',
     bodyHtml: `
-<p>Actualizado ${TODAY}. Pensado para grupos de amigos en España.</p>
+<p>Actualizado ${modified('blog/como-organizar-viaje-con-amigos')}. Pensado para grupos de amigos en España.</p>
 <h2>1. Nombrad un organizador (o dos)</h2>
 <p>Sin dueño del plan, nadie empuja. El organizador no paga todo: solo mantiene el hilo.</p>
 <h2>2. Cerrad fechas antes que destino (o al revés, pero uno primero)</h2>
@@ -1421,7 +1424,7 @@ ${urls
   .map(
     (u) => `  <url>
     <loc>${BASE}/${u}</loc>
-    <lastmod>${TODAY}</lastmod>
+    <lastmod>${modified(u)}</lastmod>
     <changefreq>${u === '' ? 'weekly' : 'monthly'}</changefreq>
     <priority>${u === '' ? '1.0' : u.startsWith('blog') || u.startsWith('herramientas') ? '0.7' : '0.8'}</priority>
   </url>`

@@ -579,14 +579,14 @@ ${featureTruthEn}
   },
 
   'blog/como-organizar-viaje-con-amigos': {
-    title: 'How to organize a trip with friends step by step (2026) | Planit',
+    title: 'How to organize a trip with friends step by step (2027) | Planit',
     description:
       'Guide to organize a group trip: destination, dates, budget, bookings, itinerary and expenses. Clear method + how Planit helps.',
     h1: 'How to organize a trip with friends step by step',
     lede: 'A simple method so the trip happens: decide, commit, organize and settle.',
     eyebrow: 'Guide · Trips',
     bodyHtml: `
-<p>Updated 2026-08-06. Built for friend groups.</p>
+<p>Updated 2027-01-01. Built for friend groups.</p>
 <h2>1. Name an organizer (or two)</h2>
 <p>Without a plan owner, nobody pushes. The organizer doesn\'t pay for everything — they just keep the thread.</p>
 <h2>2. Lock dates before destination (or the other way, but one first)</h2>

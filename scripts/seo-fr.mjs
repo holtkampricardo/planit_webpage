@@ -579,14 +579,14 @@ ${featureTruthFr}
   },
 
   'blog/como-organizar-viaje-con-amigos': {
-    title: 'Comment organiser un voyage entre amis étape par étape (2026) | Planit',
+    title: 'Comment organiser un voyage entre amis étape par étape (2027) | Planit',
     description:
       'Guide pour organiser un voyage de groupe : destination, dates, budget, réservations, itinéraire et dépenses. Méthode claire + comment Planit aide.',
     h1: 'Comment organiser un voyage entre amis étape par étape',
     lede: 'Une méthode simple pour que le voyage ait lieu : décider, s\'engager, organiser et régler.',
     eyebrow: 'Guide · Voyages',
     bodyHtml: `
-<p>Mis à jour le 06/08/2026. Conçu pour les groupes d'amis.</p>
+<p>Mis à jour le 01/01/2027. Conçu pour les groupes d'amis.</p>
 <h2>1. Nommez un organisateur (ou deux)</h2>
 <p>Sans responsable du plan, personne ne pousse. L'organisateur ne paie pas tout — il garde simplement le fil.</p>
 <h2>2. Verrouillez les dates avant la destination (ou l'inverse, mais une chose à la fois)</h2>
